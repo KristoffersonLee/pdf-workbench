@@ -2,6 +2,8 @@
 
 First portable release. A thin, dependency-light PDF skill for AI agents: read and verify PDFs, recognize scanned text, convert to Markdown or Word, and edit PDFs. All skill content is in English; the source PDF is never overwritten.
 
+This release is distributed under MITNC-1.0 (MIT + NO CLAUDE), a source-available license that grants MIT-style rights to everyone except Anthropic, PBC and the excluded parties defined in the license.
+
 ## Highlights
 
 - **Thin dispatcher.** `SKILL.md` carries only triggers, one intent-to-chain table, and operating rules. Detailed commands load from `references/commands.md` on demand.

@@ -1,81 +1,1644 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="t d">
-  <title id="t">pdf-workbench v1.0 capability map</title>
-  <desc id="d">A thin dispatcher selects one of four capability chains, each backed by optional local components.</desc>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <style>
-      .lbl { font: 13px system-ui, sans-serif; fill: #0f172a; }
-      .sub { font: 11px system-ui, sans-serif; fill: #475569; }
-      .box { fill: #f8fafc; stroke: #475569; stroke-width: 1; }
-      .edge { fill: none; stroke: #64748b; stroke-width: 1.4; marker-end: url(#a); }
-      .zone { fill: none; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 4; }
-      .read { fill: #e0f2fe; stroke: #0284c7; }
-      .ocr { fill: #fef3c7; stroke: #d97706; }
-      .convert { fill: #dcfce7; stroke: #16a34a; }
-      .edit { fill: #fee2e2; stroke: #dc2626; }
-      .header { fill: #eef2ff; stroke: #4f46e5; }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1095 822" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14"><style><![CDATA[
+/* ==========================================================
+       THEME VARIABLES — switch by toggling [data-theme] on <html>
+       ========================================================== */
+    :root,
+    [data-theme="dark"] {/* Native browser UI (scrollbars, form controls, popups) follows the
+         chosen theme instead of the OS preference. */
+      color-scheme: dark;
+      --bg: #020617;
+      --grid: #1e293b;
+      --canvas-dot: rgba(148, 163, 184, 0.16);
+      --text: #ffffff;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      /* UI chrome and menu hints need more contrast than SVG .t-dim accents */
+      --text-faint: #7d8da1;
 
-  <rect x="0" y="0" width="920" height="560" fill="#ffffff"/>
+      --panel: rgba(15, 23, 42, 0.5);
+      --panel-border: #1e293b;
+      --lane-fill: rgba(15, 23, 42, 0.22);
+      --lane-stroke: #334155;
 
-  <rect class="zone" x="20" y="120" width="880" height="410" rx="16"/>
-  <text class="sub" x="36" y="145">portable runtime · no hard-coded paths · source never overwritten</text>
+      --arrow: #94a3b8;
+      --arrow-emphasis: #34d399;
+      --arrow-security: #e28295;
+      --arrow-dashed: #9d8df1;
+      --edge-label: var(--arrow);
 
-  <rect class="box header" x="370" y="24" width="180" height="48" rx="10"/>
-  <text class="lbl" x="460" y="45" text-anchor="middle">Agent request</text>
-  <text class="sub" x="460" y="61" text-anchor="middle">read / OCR / convert / edit</text>
-  <path class="edge" d="M460 72 L460 108"/>
+      /* Opaque mask color used behind semi-transparent component fills
+         so the arrows drawn underneath are properly hidden. */
+      --mask: #0f172a;
 
-  <rect class="box header" x="350" y="108" width="220" height="56" rx="10"/>
-  <text class="lbl" x="460" y="131" text-anchor="middle">pdf-workbench dispatcher</text>
-  <text class="sub" x="460" y="149" text-anchor="middle">one chain per intent</text>
+      --frontend-fill:    rgba(8, 51, 68, 0.4);
+      --frontend-stroke:  #22d3ee;
+      --backend-fill:     rgba(6, 78, 59, 0.4);
+      --backend-stroke:   #34d399;
+      --database-fill:    rgba(76, 29, 149, 0.4);
+      --database-stroke:  #a78bfa;
+      --cloud-fill:       rgba(120, 53, 15, 0.3);
+      --cloud-stroke:     #fbbf24;
+      --security-fill:    rgba(136, 19, 55, 0.4);
+      --security-stroke:  #fb7185;
+      --messagebus-fill:  rgba(251, 146, 60, 0.3);
+      --messagebus-stroke:#fb923c;
+      --external-fill:    rgba(30, 41, 59, 0.5);
+      --external-stroke:  #94a3b8;
 
-  <path class="edge" d="M370 164 L140 214"/>
-  <path class="edge" d="M420 164 L340 214"/>
-  <path class="edge" d="M500 164 L580 214"/>
-  <path class="edge" d="M550 164 L780 214"/>
+      --toolbar-bg:       rgba(15, 23, 42, 0.8);
+      --toolbar-border:   #334155;
+      --toolbar-text:     #e2e8f0;
+      --toolbar-hover:    rgba(15, 23, 42, 0.95);
+      --toolbar-menu-bg:  #0f172a;}
+[data-theme="light"] {color-scheme: light;
+      --bg: #f4f5f7;
+      --grid: #e9edf2;
+      --canvas-dot: #e2e7ec;
+      --text: #111827;
+      --text-muted: #5b6474;
+      --text-dim: #9aa3b2;
+      --text-faint: #6b7280;
 
-  <rect class="box read" x="50" y="214" width="180" height="56" rx="10"/>
-  <text class="lbl" x="140" y="237" text-anchor="middle">Read chain</text>
-  <text class="sub" x="140" y="255" text-anchor="middle">text / table / images</text>
+      --panel: #ffffff;
+      --panel-border: #e5e7eb;
+      --lane-fill: rgba(248, 250, 252, 0.65);
+      --lane-stroke: #cbd5e1;
 
-  <rect class="box ocr" x="250" y="214" width="180" height="56" rx="10"/>
-  <text class="lbl" x="340" y="237" text-anchor="middle">OCR chain</text>
-  <text class="sub" x="340" y="255" text-anchor="middle">fallback: no text layer</text>
+      --arrow: #64748b;
+      --arrow-emphasis: #059669;
+      --arrow-security: #b43b57;
+      --arrow-dashed: #6d4fc2;
+      --edge-label: var(--text-muted);
 
-  <rect class="box convert" x="490" y="214" width="180" height="56" rx="10"/>
-  <text class="lbl" x="580" y="237" text-anchor="middle">Convert chain</text>
-  <text class="sub" x="580" y="255" text-anchor="middle">Markdown / Word</text>
+      --mask: #ffffff;
 
-  <rect class="box edit" x="690" y="214" width="180" height="56" rx="10"/>
-  <text class="lbl" x="780" y="237" text-anchor="middle">Edit chain</text>
-  <text class="sub" x="780" y="255" text-anchor="middle">insert / redact / merge</text>
+      --frontend-fill: rgba(34, 211, 238, 0.15);
+      --frontend-stroke: #0891b2;
+      /* #1040: darker accent for small bold reader text; the diagram stroke above is untouched. */
+      --reader-accent: #077f9c;
+      --backend-fill: rgba(52, 211, 153, 0.18);
+      --backend-stroke: #059669;
+      --database-fill: rgba(167, 139, 250, 0.2);
+      --database-stroke: #7c3aed;
+      --cloud-fill: rgba(251, 191, 36, 0.18);
+      --cloud-stroke: #d97706;
+      --security-fill: rgba(251, 113, 133, 0.15);
+      --security-stroke: #e11d48;
+      --messagebus-fill: rgba(251, 146, 60, 0.15);
+      --messagebus-stroke: #ea580c;
+      --external-fill: rgba(148, 163, 184, 0.18);
+      --external-stroke: #64748b;
 
-  <path class="edge" d="M140 270 L140 330"/>
-  <path class="edge" d="M340 270 L340 330"/>
-  <path class="edge" d="M580 270 L580 400"/>
-  <path class="edge" d="M780 270 L780 330"/>
+      --toolbar-bg:       rgba(255, 255, 255, 0.92);
+      --toolbar-border:   #cbd5e1;
+      --toolbar-text:     #334155;
+      --toolbar-hover:    #ffffff;
+      --toolbar-menu-bg:  #ffffff;}
+/* ==========================================================
+       SIGNAL FLOW — an opt-in, motion-forward visual preset.
+       The variables also target a standalone exported SVG, whose
+       root carries data-preset and data-theme directly.
+       ========================================================== */
+    [data-preset="signal-flow"][data-theme="dark"] {--bg: #030711;
+      --grid: #15233a;
+      --panel: rgba(6, 14, 28, 0.78);
+      --panel-border: #1d3350;
+      --lane-fill: rgba(9, 22, 40, 0.5);
+      --lane-stroke: #2c4564;
+      --text: #f5fbff;
+      --text-muted: #9eb0c7;
+      --text-dim: #52667f;
+      --text-faint: #7890ad;
+      --mask: #07101e;
+      --frontend-fill: rgba(6, 182, 212, 0.14);
+      --frontend-stroke: #67e8f9;
+      --backend-fill: rgba(16, 185, 129, 0.14);
+      --backend-stroke: #5eead4;
+      --database-fill: rgba(139, 92, 246, 0.16);
+      --database-stroke: #c4b5fd;
+      --cloud-fill: rgba(245, 158, 11, 0.13);
+      --cloud-stroke: #fcd34d;
+      --security-fill: rgba(244, 63, 94, 0.13);
+      --security-stroke: #fda4af;
+      --messagebus-fill: rgba(249, 115, 22, 0.13);
+      --messagebus-stroke: #fdba74;
+      --external-fill: rgba(71, 85, 105, 0.24);
+      --external-stroke: #a5b4c7;
+      --arrow: #7890ad;
+      --arrow-emphasis: #2dd4bf;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--arrow);
+      --toolbar-bg: rgba(7, 16, 30, 0.86);
+      --toolbar-border: #29415f;
+      --toolbar-menu-bg: #07101e;}
+[data-preset="signal-flow"][data-theme="light"] {--bg: #f4f9fc;
+      --grid: #d4e5ee;
+      --panel: rgba(255, 255, 255, 0.82);
+      --panel-border: #bfd5e2;
+      --lane-fill: rgba(232, 243, 248, 0.62);
+      --lane-stroke: #a9c5d5;
+      --text: #102638;
+      --text-muted: #587287;
+      --text-dim: #8aa2b4;
+      --text-faint: #5d778a; /* #1040: was #668397 at 3.99:1 on reader surfaces */
+      --mask: #ffffff;
+      --frontend-fill: rgba(6, 182, 212, 0.09);
+      --frontend-stroke: #0789a1;
+      /* #1040: darker accent for small bold reader text; the diagram stroke above is untouched. */
+      --reader-accent: #067e95;
+      --backend-fill: rgba(5, 150, 105, 0.09);
+      --backend-stroke: #087f69;
+      --database-fill: rgba(124, 58, 237, 0.09);
+      --database-stroke: #7254c7;
+      --cloud-fill: rgba(217, 119, 6, 0.08);
+      --cloud-stroke: #b9670b;
+      --security-fill: rgba(225, 29, 72, 0.08);
+      --security-stroke: #c53a59;
+      --messagebus-fill: rgba(234, 88, 12, 0.08);
+      --messagebus-stroke: #c65f27;
+      --external-fill: rgba(100, 116, 139, 0.1);
+      --external-stroke: #607a8c;
+      --arrow: #7b97aa;
+      --arrow-emphasis: #0d9488;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--text-muted);}
+/* ==========================================================
+       BLUEPRINT — a review-first drafting preset for deployment,
+       infrastructure, and technical design documentation. It keeps
+       the same semantic palette and geometry while trading glow for
+       precise grid contrast, squared materials, and drafting marks.
+       ========================================================== */
+    [data-preset="blueprint"][data-theme="dark"] {--bg: #06131f;
+      --grid: #17425a;
+      --panel: rgba(7, 27, 43, 0.9);
+      --panel-border: #27627f;
+      --lane-fill: rgba(10, 43, 66, 0.36);
+      --lane-stroke: #34799a;
+      --text: #e3f6ff;
+      --text-muted: #91b8ca;
+      --text-dim: #557e92;
+      --text-faint: #739caf;
+      --mask: #0a2031;
+      --frontend-fill: rgba(26, 157, 193, 0.14);
+      --frontend-stroke: #66d9ef;
+      --backend-fill: rgba(31, 155, 124, 0.13);
+      --backend-stroke: #69dfbd;
+      --database-fill: rgba(120, 105, 196, 0.14);
+      --database-stroke: #b4a8ff;
+      --cloud-fill: rgba(197, 145, 43, 0.13);
+      --cloud-stroke: #ffd166;
+      --security-fill: rgba(199, 76, 104, 0.13);
+      --security-stroke: #ff8da1;
+      --messagebus-fill: rgba(207, 112, 49, 0.13);
+      --messagebus-stroke: #ffad66;
+      --external-fill: rgba(84, 119, 139, 0.18);
+      --external-stroke: #a7cad9;
+      --arrow: #78a3b7;
+      --arrow-emphasis: #64dfc1;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--arrow);
+      --toolbar-bg: rgba(7, 28, 45, 0.92);
+      --toolbar-border: #34799a;
+      --toolbar-text: #d8f3ff;
+      --toolbar-hover: rgba(18, 58, 83, 0.95);
+      --toolbar-menu-bg: #0a2031;}
+[data-preset="blueprint"][data-theme="light"] {--bg: #edf7fa;
+      --grid: #b5d5e1;
+      --panel: rgba(249, 253, 255, 0.94);
+      --panel-border: #78aabd;
+      --lane-fill: rgba(210, 232, 240, 0.42);
+      --lane-stroke: #83b2c4;
+      --text: #123344;
+      --text-muted: #4e7486;
+      --text-dim: #86a6b4;
+      --text-faint: #577786; /* #1040: was #668c9d at 3.54:1 on reader surfaces */
+      --mask: #f9fdff;
+      --frontend-fill: rgba(8, 145, 178, 0.08);
+      --frontend-stroke: #087f9c;
+      --backend-fill: rgba(5, 128, 101, 0.08);
+      --backend-stroke: #08755f;
+      --database-fill: rgba(100, 75, 180, 0.08);
+      --database-stroke: #6757a8;
+      --cloud-fill: rgba(181, 120, 15, 0.08);
+      --cloud-stroke: #a86609;
+      --security-fill: rgba(190, 48, 80, 0.07);
+      --security-stroke: #b32f50;
+      --messagebus-fill: rgba(196, 81, 22, 0.07);
+      --messagebus-stroke: #b65120;
+      --external-fill: rgba(79, 112, 128, 0.08);
+      --external-stroke: #506f7e;
+      --arrow: #6d93a5;
+      --arrow-emphasis: #087f69;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--text-muted);
+      --toolbar-bg: rgba(247, 252, 254, 0.94);
+      --toolbar-border: #8ab5c5;
+      --toolbar-text: #294f61;
+      --toolbar-hover: #ffffff;
+      --toolbar-menu-bg: #f9fdff;}
+/* ==========================================================
+       EDITORIAL — a warm, publication-minded preset for design
+       reviews, launch notes, and documentation. The diagram keeps
+       the same semantic palette and exact geometry, but trades
+       software chrome for paper, ink, ruled structure, and one
+       restrained vermilion accent.
+       ========================================================== */
+    [data-preset="editorial"][data-theme="dark"] {--bg: #181611;
+      --grid: #39342a;
+      --panel: rgba(35, 31, 24, 0.96);
+      --panel-border: #625a4a;
+      --lane-fill: rgba(52, 46, 35, 0.46);
+      --lane-stroke: #726957;
+      --text: #f4eddf;
+      --text-muted: #b9ae9b;
+      --text-dim: #776e60;
+      --text-faint: #9d917e;
+      --mask: #231f18;
+      --frontend-fill: rgba(43, 133, 142, 0.16);
+      --frontend-stroke: #7fc6c7;
+      --backend-fill: rgba(63, 132, 92, 0.16);
+      --backend-stroke: #8fc29e;
+      --database-fill: rgba(117, 91, 141, 0.17);
+      --database-stroke: #c0a4d0;
+      --cloud-fill: rgba(170, 119, 49, 0.16);
+      --cloud-stroke: #d8ad68;
+      --security-fill: rgba(157, 69, 65, 0.17);
+      --security-stroke: #df9085;
+      --messagebus-fill: rgba(174, 79, 42, 0.16);
+      --messagebus-stroke: #df946f;
+      --external-fill: rgba(126, 115, 96, 0.18);
+      --external-stroke: #b8ad99;
+      --arrow: #948978;
+      --arrow-emphasis: #dd6b3d;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--arrow);
+      --toolbar-bg: rgba(35, 31, 24, 0.92);
+      --toolbar-border: #625a4a;
+      --toolbar-text: #eee5d5;
+      --toolbar-hover: #302a20;
+      --toolbar-menu-bg: #231f18;}
+[data-preset="editorial"][data-theme="light"] {--bg: #f2eee5;
+      --grid: #d8d0c2;
+      --panel: rgba(251, 248, 241, 0.97);
+      --panel-border: #c4b9a6;
+      --lane-fill: rgba(229, 221, 207, 0.42);
+      --lane-stroke: #b8aa94;
+      --text: #242018;
+      --text-muted: #6f6658;
+      --text-dim: #a09788;
+      --text-faint: #796f60; /* #1040: was #817767 at 4.15:1 on reader surfaces */
+      --mask: #fbf8f1;
+      --frontend-fill: rgba(31, 117, 126, 0.09);
+      --frontend-stroke: #287e84;
+      /* #1040: darker accent for small bold reader text; the diagram stroke above is untouched. */
+      --reader-accent: #267a80;
+      --backend-fill: rgba(42, 119, 75, 0.09);
+      --backend-stroke: #397b53;
+      --database-fill: rgba(105, 75, 130, 0.09);
+      --database-stroke: #765d86;
+      --cloud-fill: rgba(157, 103, 31, 0.1);
+      --cloud-stroke: #9a671f;
+      --security-fill: rgba(153, 58, 52, 0.09);
+      --security-stroke: #9e463f;
+      --messagebus-fill: rgba(182, 70, 27, 0.09);
+      --messagebus-stroke: #ad4b25;
+      --external-fill: rgba(101, 91, 75, 0.09);
+      --external-stroke: #746b5e;
+      --arrow: #8a806f;
+      --arrow-emphasis: #bb4c23;
+      --arrow-security: var(--security-stroke);
+      --arrow-dashed: var(--database-stroke);
+      --edge-label: var(--text-muted);
+      --toolbar-bg: rgba(251, 248, 241, 0.94);
+      --toolbar-border: #c4b9a6;
+      --toolbar-text: #40392f;
+      --toolbar-hover: #fffdf8;
+      --toolbar-menu-bg: #fbf8f1;}
+html[data-preset="editorial"] body {background-image:
+        linear-gradient(90deg, transparent 0, transparent 5.4rem, color-mix(in srgb, var(--security-stroke) 18%, transparent) 5.4rem, color-mix(in srgb, var(--security-stroke) 18%, transparent) calc(5.4rem + 1px), transparent calc(5.4rem + 1px)),
+        repeating-linear-gradient(0deg, transparent 0, transparent 31px, color-mix(in srgb, var(--grid) 36%, transparent) 31px, color-mix(in srgb, var(--grid) 36%, transparent) 32px);
+      background-attachment: fixed;}
+html[data-present="true"]:not([data-embed="true"]) #btn-present {border-color: var(--frontend-stroke);
+      color: var(--frontend-stroke);}
+.pulse-dot {flex: none;
+      width: 10px;
+      height: 10px;
+      background: var(--frontend-stroke);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--frontend-stroke) 16%, transparent);
+      animation: none;}
+html[data-preset="signal-flow"] .header-row::after {content: attr(data-preset-badge-signal-flow);
+      flex: none;
+      margin-left: 0.25rem;
+      color: var(--frontend-stroke);
+      border: 1px solid var(--frontend-stroke);
+      border-radius: 999px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      opacity: 0.82;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.12);
+      white-space: nowrap;}
+html[data-preset="blueprint"] .pulse-dot {width: 10px;
+      height: 10px;
+      border: 1px solid var(--frontend-stroke);
+      border-radius: 1px;
+      background: transparent;
+      box-shadow: inset 0 0 0 2px var(--bg);
+      transform: rotate(45deg);
+      animation: none;}
+html[data-preset="blueprint"] .header-row::after {content: attr(data-preset-badge-blueprint);
+      flex: none;
+      margin-left: 0.25rem;
+      padding: 0.28rem 0.55rem;
+      border-top: 1px solid var(--frontend-stroke);
+      border-bottom: 1px solid var(--frontend-stroke);
+      color: var(--frontend-stroke);
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;}
+html[data-preset="blueprint"] .diagram-container::after {content: "";
+      position: absolute;
+      z-index: 10;
+      inset: 0.7rem;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) left top / 1.35rem 1px no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) left top / 1px 1.35rem no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) right top / 1.35rem 1px no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) right top / 1px 1.35rem no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) left bottom / 1.35rem 1px no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) left bottom / 1px 1.35rem no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) right bottom / 1.35rem 1px no-repeat,
+        linear-gradient(var(--frontend-stroke), var(--frontend-stroke)) right bottom / 1px 1.35rem no-repeat;
+      opacity: 0.58;}
+.diagram-nav button:focus-visible,
+    .focus-chip button:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: 1px;}
+.diagram-container[data-camera-indicator="true"] .diagram-nav-detail,
+    .diagram-container[data-camera-indicator="true"] .diagram-nav-percent {color: var(--frontend-stroke);}
+.diagram-nav #btn-diagram-guide[aria-expanded="true"] {color: var(--cloud-stroke);
+      background: var(--toolbar-hover);}
+/* Semantic Radar is a deliberately simplified, viewer-only overview. It
+       uses authored node bounds and the live camera viewport rather than
+       cloning the canonical SVG, so IDs, filters, animation, and export state
+       stay singular and deterministic. */
+    .overview-map {position: absolute;
+      right: 1rem;
+      bottom: calc(4.15rem + var(--archify-nav-reserve));
+      z-index: 12;
+      width: 11.25rem;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--frontend-stroke) 52%, var(--toolbar-border));
+      border-radius: 0.78rem;
+      background: var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(16px);
+      font-size: 0.625rem;}
+.overview-map[data-placement-invalid="true"] {border-color: var(--security-stroke);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--security-stroke) 34%, transparent), 0 16px 42px rgba(0, 0, 0, 0.3);}
+.overview-map-live {width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: var(--backend-stroke);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--backend-stroke) 52%, transparent);
+      animation: archify-radar-live 2.4s ease-out infinite;}
+.overview-map-copy strong {display: block;
+      overflow: hidden;
+      color: var(--frontend-stroke);
+      font-size: 0.59rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-overflow: ellipsis;}
+.overview-map-expand {display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: 1.2rem;
+      padding: 0 0.34rem;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0.3rem;
+      background: transparent;
+      color: var(--frontend-stroke);
+      font: inherit;
+      font-size: 0.49rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;}
+.overview-map-expand:focus-visible,
+    .overview-map-close:focus-visible,
+    .overview-map-surface:focus-visible,
+    .overview-map-node:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: 1px;}
+.overview-map-node {fill: var(--backend-stroke);
+      fill-opacity: 0.52;
+      stroke: var(--backend-stroke);
+      stroke-opacity: 0.86;
+      vector-effect: non-scaling-stroke;
+      cursor: pointer;
+      transition: fill-opacity 140ms ease, stroke-width 140ms ease, filter 140ms ease;}
+.overview-map-node[data-kind="frontend"],
+    .overview-map-node[data-kind="start"] {fill: var(--frontend-stroke); stroke: var(--frontend-stroke);}
+.overview-map-node[data-kind="database"],
+    .overview-map-node[data-kind="success"] {fill: var(--database-stroke); stroke: var(--database-stroke);}
+.overview-map-node[data-kind="cloud"],
+    .overview-map-node[data-kind="waiting"] {fill: var(--cloud-stroke); stroke: var(--cloud-stroke);}
+.overview-map-node[data-kind="messagebus"] {fill: var(--messagebus-stroke); stroke: var(--messagebus-stroke);}
+.overview-map-node[data-kind="security"],
+    .overview-map-node[data-kind="decision"],
+    .overview-map-node[data-kind="failure"] {fill: var(--security-stroke); stroke: var(--security-stroke);}
+.overview-map-node[data-kind="external"],
+    .overview-map-node[data-kind="neutral"] {fill: var(--external-stroke); stroke: var(--external-stroke);}
+.overview-map-viewport {fill: color-mix(in srgb, var(--frontend-fill) 56%, transparent);
+      stroke: var(--frontend-stroke);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--frontend-stroke) 54%, transparent));}
+.diagram-nav #btn-overview-map[aria-expanded="true"] {color: var(--frontend-stroke);
+      background: color-mix(in srgb, var(--frontend-stroke) 11%, transparent);}
+.overview-map-feedback {position: absolute;
+      right: 1rem;
+      bottom: 4.15rem;
+      z-index: 13;
+      max-width: min(16rem, calc(100% - 2rem));
+      padding: 0.38rem 0.55rem;
+      border: 1px solid color-mix(in srgb, var(--frontend-stroke) 52%, var(--toolbar-border));
+      border-radius: 0.5rem;
+      background: var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 0.52rem;
+      line-height: 1.35;
+      pointer-events: none;}
+.diagram-nav #btn-route-probe[aria-pressed="true"] {color: var(--backend-stroke);
+      background: color-mix(in srgb, var(--backend-stroke) 11%, transparent);}
+.diagram-nav #btn-semantic-lens[aria-expanded="true"],
+    .diagram-nav #btn-semantic-lens[aria-pressed="true"] {color: var(--database-stroke);
+      background: color-mix(in srgb, var(--database-stroke) 11%, transparent);}
+/* Semantic Lens turns the compiled node-kind palette into an analytical
+       legend. One kind reveals its real traffic; two kinds compare only their
+       direct authored relationships. Geometry and the canonical SVG stay put. */
+    .semantic-lens {position: absolute;
+      right: 1rem;
+      bottom: calc(4.15rem + var(--archify-nav-reserve));
+      z-index: 24;
+      width: min(20rem, calc(100% - 2rem));
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--database-stroke) 58%, var(--toolbar-border));
+      border-radius: 0.82rem;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--database-fill) 34%, transparent), transparent 48%),
+        var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(18px);
+      animation: archify-lens-in 180ms cubic-bezier(0.22, 1, 0.36, 1);}
+.semantic-lens-eyebrow {display: block;
+      color: var(--database-stroke);
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;}
+.semantic-lens-kind {--lens-color: var(--external-stroke);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.42rem;
+      min-width: 0;
+      min-height: 2.15rem;
+      padding: 0.35rem 0.42rem;
+      border: 1px solid color-mix(in srgb, var(--lens-color) 24%, var(--toolbar-border));
+      border-radius: 0.45rem;
+      background: color-mix(in srgb, var(--panel) 76%, transparent);
+      color: var(--toolbar-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, opacity 140ms ease;}
+.semantic-lens-kind[data-kind="frontend"],
+    .semantic-lens-kind[data-kind="start"] {--lens-color: var(--frontend-stroke);}
+.semantic-lens-kind[data-kind="backend"],
+    .semantic-lens-kind[data-kind="active"] {--lens-color: var(--backend-stroke);}
+.semantic-lens-kind[data-kind="database"],
+    .semantic-lens-kind[data-kind="success"] {--lens-color: var(--database-stroke);}
+.semantic-lens-kind[data-kind="cloud"],
+    .semantic-lens-kind[data-kind="waiting"] {--lens-color: var(--cloud-stroke);}
+.semantic-lens-kind[data-kind="messagebus"] {--lens-color: var(--messagebus-stroke);}
+.semantic-lens-kind[data-kind="security"],
+    .semantic-lens-kind[data-kind="decision"],
+    .semantic-lens-kind[data-kind="failure"] {--lens-color: var(--security-stroke);}
+.semantic-lens-kind:focus-visible,
+    .semantic-lens-close:focus-visible,
+    .semantic-lens-actions button:focus-visible {outline: 2px solid var(--database-stroke);
+      outline-offset: 1px;}
+.semantic-lens-status strong {color: var(--database-stroke); font-weight: 800;}
+.semantic-lens-actions #semantic-lens-copy {color: var(--database-stroke);}
+/* Route Probe answers a reader question over the compiled semantic graph:
+       choose two stable nodes and reveal the shortest authored directed route.
+       The receipt and signal live entirely in the viewer layer. */
+    .route-probe {position: absolute;
+      left: 1rem;
+      bottom: calc(1rem + var(--archify-nav-reserve));
+      z-index: 12;
+      width: min(46rem, calc(100% - 25rem));
+      min-width: 18rem;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--backend-stroke) 62%, var(--toolbar-border));
+      border-radius: 0.82rem;
+      background:
+        linear-gradient(115deg, color-mix(in srgb, var(--backend-fill) 50%, transparent), transparent 62%),
+        var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(16px);
+      font-size: 0.75rem;}
+.route-probe-eyebrow {display: block;
+      color: var(--backend-stroke);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;}
+.route-probe button:focus-visible {outline: 2px solid var(--backend-stroke);
+      outline-offset: 1px;}
+.route-probe-copy-link {color: var(--frontend-stroke) !important;}
+.route-probe-find {color: var(--backend-stroke) !important;}
+.route-probe-node,
+    .route-probe button.route-probe-node {flex: none;
+      max-width: 9.5rem;
+      overflow: hidden;
+      min-height: 1.75rem !important;
+      padding: 0.22rem 0.38rem;
+      border: 1px solid color-mix(in srgb, var(--backend-stroke) 46%, var(--toolbar-border));
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--backend-fill) 52%, transparent);
+      color: var(--text);
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;}
+.route-probe-node[data-endpoint="start"] {border-color: var(--frontend-stroke);
+      color: var(--frontend-stroke);}
+.route-probe-node[data-endpoint="end"] {border-color: var(--security-stroke);
+      color: var(--security-stroke);}
+.route-probe-node[aria-current="step"] {border-color: var(--backend-stroke);
+      background: color-mix(in srgb, var(--backend-fill) 82%, var(--toolbar-menu-bg));
+      color: var(--text);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--backend-stroke) 42%, transparent), 0 0 14px color-mix(in srgb, var(--backend-stroke) 34%, transparent);
+      opacity: 1;}
+.route-journey-play {color: var(--backend-stroke) !important;}
+.route-journey-overview {color: var(--frontend-stroke) !important;}
+.route-journey-controls[data-playing="true"] .route-journey-play {border-color: color-mix(in srgb, var(--backend-stroke) 64%, var(--toolbar-border));
+      background: color-mix(in srgb, var(--backend-fill) 62%, transparent);}
+.route-probe[data-state="error"] {border-color: color-mix(in srgb, var(--security-stroke) 72%, var(--toolbar-border));}
+.route-probe[data-state="error"] .route-probe-status {color: var(--security-stroke);}
+.focus-chip {position: absolute;
+      left: 1rem;
+      top: 1rem;
+      z-index: 12;
+      display: block;
+      width: min(22rem, calc(100% - 13rem));
+      max-width: calc(100% - 13rem);
+      overflow: hidden;
+      border: 1px solid var(--frontend-stroke);
+      border-radius: 0.85rem;
+      background: var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(16px);
+      font-size: 0.6875rem;}
+.relationship-lens-actions #btn-focus-copy {color: var(--frontend-stroke);}
+.relationship-lens-eyebrow {display: block;
+      margin-bottom: 0.18rem;
+      color: var(--frontend-stroke);
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;}
+.semantic-passport-meta [data-passport="kind"] {border-color: color-mix(in srgb, var(--frontend-stroke) 50%, var(--toolbar-border));
+      color: var(--frontend-stroke);
+      font-weight: 800;
+      text-transform: uppercase;}
+.semantic-passport-meta [data-passport="tag"] {color: var(--cloud-stroke);}
+.semantic-passport-meta [data-passport="brand"] {border-color: color-mix(in srgb, var(--messagebus-stroke) 52%, var(--toolbar-border));
+      color: var(--messagebus-stroke);
+      font-weight: 700;}
+.semantic-passport-drilldown:hover,
+    .semantic-passport-drilldown:focus-visible {color: var(--backend-stroke);
+      border-color: color-mix(in srgb, var(--backend-stroke) 42%, var(--toolbar-border));}
+.semantic-passport-drilldown:focus-visible {outline: 2px solid color-mix(in srgb, var(--backend-stroke) 55%, transparent);
+      outline-offset: 1px;}
+.parent-back-bar button {display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.35rem;
+      padding: 0.4rem 0.9rem 0.4rem 0.7rem;
+      border: 1px solid color-mix(in srgb, var(--backend-stroke) 48%, var(--toolbar-border));
+      border-radius: 0.55rem;
+      background: color-mix(in srgb, var(--backend-stroke) 14%, var(--panel));
+      color: var(--backend-stroke);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--backend-stroke) 12%, transparent);}
+.parent-back-bar button:hover,
+    .parent-back-bar button:focus-visible {background: color-mix(in srgb, var(--backend-stroke) 22%, var(--panel));
+      border-color: color-mix(in srgb, var(--backend-stroke) 68%, var(--toolbar-border));
+      color: var(--text);}
+.parent-back-bar button:focus-visible {outline: 2px solid color-mix(in srgb, var(--backend-stroke) 55%, transparent);
+      outline-offset: 2px;}
+svg .archify-drilldown-mark-disc {fill: color-mix(in srgb, var(--backend-stroke) 88%, var(--panel));
+      stroke: color-mix(in srgb, var(--backend-stroke) 55%, var(--toolbar-border));
+      stroke-width: 1;}
+.semantic-passport-evidence {margin-top: 0.52rem;
+      padding: 0.5rem;
+      border: 1px solid color-mix(in srgb, var(--backend-stroke) 32%, var(--toolbar-border));
+      border-radius: 0.55rem;
+      background: color-mix(in srgb, var(--backend-fill) 18%, var(--panel));}
+.semantic-passport-evidence-status {display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      color: var(--backend-stroke);
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;}
+.semantic-passport-evidence-status::before {content: '';
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 50%;
+      background: var(--backend-stroke);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--backend-stroke) 14%, transparent);}
+.semantic-passport-repository:hover,
+    .semantic-passport-repository:focus-visible {color: var(--backend-stroke);}
+a.semantic-passport-source:hover,
+    a.semantic-passport-source:focus-visible {border-color: color-mix(in srgb, var(--backend-stroke) 42%, transparent);
+      background: color-mix(in srgb, var(--backend-fill) 32%, transparent);
+      color: var(--text);}
+.semantic-passport-source code {color: var(--backend-stroke);
+      font: inherit;
+      font-size: 0.5rem;}
+.semantic-passport-reach-actions button:hover:not(:disabled),
+    .semantic-passport-reach-actions button:focus-visible {border-color: color-mix(in srgb, var(--frontend-stroke) 62%, var(--toolbar-border));
+      color: var(--text);}
+.semantic-passport-reach-actions button:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: 1px;}
+.semantic-passport-reach-actions button[aria-pressed="true"] {border-color: color-mix(in srgb, var(--reach-color, var(--frontend-stroke)) 72%, var(--toolbar-border));
+      background: color-mix(in srgb, var(--reach-fill, var(--frontend-fill)) 48%, transparent);
+      color: var(--text);}
+#btn-reach-upstream {--reach-color: var(--database-stroke);
+      --reach-fill: var(--database-fill);}
+#btn-reach-downstream {--reach-color: var(--backend-stroke);
+      --reach-fill: var(--backend-fill);}
+.semantic-passport-reach-actions strong {color: var(--reach-color, var(--frontend-stroke));
+      font-size: 0.625rem;}
+.semantic-passport-payload-role {padding: 0.05rem 0.34rem;
+      border: 1px solid color-mix(in srgb, var(--frontend-stroke) 56%, var(--toolbar-border));
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;}
+.semantic-passport-payload-body:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: 2px;}
+.semantic-passport-payload-field[data-diff="added"] {--payload-color: var(--backend-stroke);}
+.semantic-passport-payload-field[data-diff="removed"] {--payload-color: var(--security-stroke);}
+.semantic-passport-payload-field[data-diff="modified"] {--payload-color: var(--cloud-stroke);}
+.semantic-passport-payload-field[data-diff="removed"] .semantic-passport-payload-value {text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--security-stroke) 70%, transparent);}
+.semantic-passport-payload-value del {color: color-mix(in srgb, var(--security-stroke) 80%, var(--text));
+      text-decoration-color: color-mix(in srgb, var(--security-stroke) 70%, transparent);}
+.semantic-passport-payload-value ins {color: color-mix(in srgb, var(--backend-stroke) 80%, var(--text));
+      text-decoration: none;}
+.semantic-passport-payload-unchanged > summary:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: 1px;}
+.relationship-lens-list {max-height: min(18rem, 46vh);
+      overflow: auto;
+      padding: 0.4rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--frontend-stroke) transparent;}
+.relationship-lens-list::-webkit-scrollbar-thumb {border-radius: 999px;
+      background: color-mix(in srgb, var(--frontend-stroke) 68%, transparent);}
+.relationship-lens-row:hover,
+    .relationship-lens-row:focus-visible,
+    .relationship-lens-row[data-preview-active="true"] {background: var(--toolbar-hover);
+      box-shadow: inset 2px 0 0 var(--frontend-stroke);}
+.relationship-lens-row:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: -2px;}
+.relationship-lens-direction {grid-row: 1 / 3;
+      align-self: center;
+      color: var(--frontend-stroke);
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;}
+.relationship-lens-row[data-direction="in"] .relationship-lens-direction {color: var(--database-stroke);}
+.relationship-lens-row[data-direction="loop"] .relationship-lens-direction {color: var(--security-stroke);}
+/* Diagram Guide keeps the artifact's growing reader vocabulary
+       discoverable without widening the permanent control bar. It derives
+       honest counts at runtime and delegates every action to an existing
+       production interaction instead of creating a second command system. */
+    .diagram-guide {position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 26;
+      width: min(32rem, calc(100% - 2rem));
+      max-height: min(42rem, calc(100% - 2rem));
+      overflow: auto;
+      border: 1px solid color-mix(in srgb, var(--cloud-stroke) 58%, var(--toolbar-border));
+      border-radius: 0.82rem;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--cloud-fill) 32%, transparent), transparent 42%),
+        var(--toolbar-menu-bg);
+      color: var(--toolbar-text);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(18px);
+      animation: archify-guide-in 180ms cubic-bezier(0.22, 1, 0.36, 1);}
+.diagram-guide-eyebrow {display: block;
+      color: var(--cloud-stroke);
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;}
+.diagram-guide-stats::before {content: '';
+      width: 0.42rem;
+      height: 0.42rem;
+      flex: none;
+      border-radius: 50%;
+      background: var(--backend-stroke);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--backend-stroke) 72%, transparent);}
+.diagram-guide-action {--guide-accent: var(--frontend-stroke);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 4.15rem;
+      padding: 0.55rem 0.58rem;
+      border: 1px solid color-mix(in srgb, var(--guide-accent) 22%, var(--toolbar-border));
+      border-radius: 0.55rem;
+      background: color-mix(in srgb, var(--panel) 78%, transparent);
+      color: var(--toolbar-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;}
+.diagram-guide-action[data-guide-action="route"] {--guide-accent: var(--backend-stroke);}
+.diagram-guide-action[data-guide-action="map"] {--guide-accent: var(--database-stroke);}
+.diagram-guide-action[data-guide-action="lens"] {--guide-accent: var(--messagebus-stroke);}
+.diagram-guide-action[data-guide-action="present"] {--guide-accent: var(--cloud-stroke);}
+.diagram-guide-action:focus-visible,
+    .diagram-guide-close:focus-visible {outline: 2px solid var(--cloud-stroke);
+      outline-offset: 1px;}
+.diagram-guide-feedback {min-height: 1rem;
+      margin: -0.18rem 0.9rem 0.62rem;
+      color: var(--security-stroke);
+      font-size: 0.5rem;}
+.diagram-guide-credit:hover .diagram-guide-credit-link,
+    .diagram-guide-credit:focus-visible .diagram-guide-credit-link {opacity: 1; color: var(--cloud-stroke);}
+.diagram-guide-credit:focus-visible {outline: 2px solid var(--cloud-stroke); outline-offset: -2px;}
+.node-finder[data-context="route-source"] {border-color: color-mix(in srgb, var(--frontend-stroke) 68%, var(--toolbar-border));}
+.node-finder[data-context="route-target"] {border-color: color-mix(in srgb, var(--security-stroke) 68%, var(--toolbar-border));}
+.node-finder[data-context="route-source"] .node-finder-head strong {color: var(--frontend-stroke);}
+.node-finder[data-context="route-target"] .node-finder-head strong {color: var(--security-stroke);}
+.node-finder-close:focus-visible,
+    .node-finder-result:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: -2px;}
+.node-finder-search > span {color: var(--frontend-stroke); font-size: 0.875rem;}
+.node-finder-search:focus-within {border-color: var(--frontend-stroke);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--frontend-stroke) 14%, transparent);}
+.node-finder-result em {align-self: center;
+      color: var(--frontend-stroke);
+      font-size: 0.625rem;
+      font-style: normal;}
+.node-finder[data-context="route-target"] .node-finder-result em {color: var(--security-stroke);}
+/* #1040: small bold reader text in the semantic accent color (Passport
+       direction chip, Finder result count) falls below the 4.5:1 normal-text
+       floor in some light themes. Resolve a darker --reader-accent where the
+       preset defines one; the diagram's --frontend-stroke itself is untouched,
+       as are dark themes and presets that already pass. Zero counts stay faint
+       on purpose, so they are excluded from the darker rule. Route-target
+       finders keep their --security-stroke status color, so they are excluded
+       too. */
+    html[data-theme="light"] .semantic-passport-meta [data-passport="kind"],
+    html[data-theme="light"] .node-finder:not([data-context="route-target"]) .node-finder-result em:not([data-zero]) {color: var(--reader-accent, var(--frontend-stroke));}
+html[data-preset="blueprint"] .card::before {content: "";
+      position: absolute;
+      top: -1px;
+      left: 1rem;
+      width: 2.5rem;
+      border-top: 2px solid var(--frontend-stroke);}
+.rail-control:focus-visible {outline: 1.5px solid color-mix(in srgb, var(--frontend-stroke) 60%, transparent); outline-offset: -1.5px;}
+.rail-reveal:focus-visible {outline: 1.5px solid color-mix(in srgb, var(--frontend-stroke) 60%, transparent); outline-offset: 2px;}
+.card-dot.cyan {background: var(--frontend-stroke);}
+.card-dot.emerald {background: var(--backend-stroke);}
+.card-dot.violet {background: var(--database-stroke);}
+.card-dot.amber {background: var(--cloud-stroke);}
+.card-dot.rose {background: var(--security-stroke);}
+.card-dot.orange {background: var(--messagebus-stroke);}
+.card-dot.slate {background: var(--external-stroke);}
+.card:has(.card-dot.cyan) {--card-tone: var(--frontend-stroke);}
+.card:has(.card-dot.emerald) {--card-tone: var(--backend-stroke);}
+.card:has(.card-dot.violet) {--card-tone: var(--database-stroke);}
+.card:has(.card-dot.amber) {--card-tone: var(--cloud-stroke);}
+.card:has(.card-dot.rose) {--card-tone: var(--security-stroke);}
+.card:has(.card-dot.orange) {--card-tone: var(--messagebus-stroke);}
+.card:has(.card-dot.slate) {--card-tone: var(--external-stroke);}
+/* Force the FULL light palette — including component fills/strokes and
+         lane/arrow colors — so printing from dark theme doesn't put neon
+         strokes and translucent dark fills on white paper. */
+      :root, [data-theme="dark"], [data-theme="light"] {--bg: #ffffff;
+        --grid: transparent;
+        --panel: #ffffff;
+        --panel-border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --text-faint: #64748b;
+        --mask: #ffffff;
+        --lane-fill: rgba(248, 250, 252, 0.65);
+        --lane-stroke: #cbd5e1;
+        --arrow: #94a3b8;
+        --arrow-emphasis: #059669;
+        --edge-label: var(--text-muted);
+        --frontend-fill:    rgba(34, 211, 238, 0.15);
+        --frontend-stroke:  #0891b2;
+        --backend-fill:     rgba(52, 211, 153, 0.18);
+        --backend-stroke:   #059669;
+        --database-fill:    rgba(167, 139, 250, 0.2);
+        --database-stroke:  #7c3aed;
+        --cloud-fill:       rgba(251, 191, 36, 0.18);
+        --cloud-stroke:     #d97706;
+        --security-fill:    rgba(251, 113, 133, 0.15);
+        --security-stroke:  #e11d48;
+        --messagebus-fill:  rgba(251, 146, 60, 0.15);
+        --messagebus-stroke:#ea580c;
+        --external-fill:    rgba(148, 163, 184, 0.18);
+        --external-stroke:  #64748b;}
+.toolbar button:focus-visible {outline: 2px solid var(--frontend-stroke);
+      outline-offset: -4px;}
+.page-feedback-brand:hover .page-feedback-name {color: var(--frontend-stroke);}
+.page-feedback-copy.is-copied .page-feedback-item-copy strong,
+    .page-feedback-copy.is-copied .page-feedback-item-icon {color: var(--backend-stroke, #16a34a);}
+.page-feedback :is(a, summary, button):focus-visible {outline: 2px solid var(--frontend-stroke); outline-offset: 2px;}
+#code-analysis-dialog {--analysis-accent: var(--frontend-stroke);
+      box-sizing: border-box;
+      width: min(35rem, calc(100% - 2rem));
+      max-width: none;
+      max-height: calc(100% - 2rem);
+      margin: auto;
+      overflow: auto;
+      padding: clamp(1.125rem, 4vw, 1.625rem);
+      border: 1px solid color-mix(in srgb, var(--panel-border) 80%, var(--analysis-accent));
+      border-radius: 1.125rem;
+      background: var(--panel);
+      background-image:
+        radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--analysis-accent) 11%, transparent), transparent 62%),
+        linear-gradient(var(--toolbar-menu-bg), var(--toolbar-menu-bg));
+      color: var(--text);
+      box-shadow: 0 1.5rem 4rem -1rem rgba(2, 6, 23, 0.45), 0 0 0 1px color-mix(in srgb, var(--text) 4%, transparent) inset;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;}
+.analysis-info-mark {flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.875rem;
+      color: var(--analysis-accent);
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--analysis-accent) 18%, transparent), color-mix(in srgb, var(--backend-stroke) 12%, transparent));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--analysis-accent) 28%, transparent) inset;}
+.analysis-info-badge::before {content: "";
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: var(--backend-stroke);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--backend-stroke) 22%, transparent);}
+.analysis-info-features li[data-feature="star"] {--feature: var(--frontend-stroke); --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5' opacity='.45'/%3E%3Cpath d='M12 12V3.5M12 12l7.4 4.2M12 12l-7.4 4.2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='black'/%3E%3C/svg%3E");}
+.analysis-info-features li[data-feature="model"] {--feature: var(--database-stroke); --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E");}
+.analysis-info-features li[data-feature="counts"] {--feature: var(--messagebus-stroke); --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='12' height='12' rx='2.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='3.5' fill='black'/%3E%3C/svg%3E");}
+.analysis-info-features li[data-feature="fix"] {--feature: var(--backend-stroke); --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-4 4 4 4M16 8l4 4-4 4'/%3E%3Cpath d='M13.5 5 10.5 19' opacity='.6'/%3E%3C/svg%3E");}
+#code-analysis-copy-status {color: var(--backend-stroke); font-size: 0.8125rem; font-weight: 600;}
+.toolbar #theme-icon {position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: calc(0.5625rem + 0.1875rem);
+      width: 0.75rem;
+      height: 0.75rem;
+      color: var(--cloud-stroke);
+      transform: translateY(-50%);
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1);}
+[data-theme="dark"] .toolbar #btn-theme::before {background: rgba(148, 163, 184, 0.16);}
+[data-theme="dark"] .toolbar #btn-theme::after {left: calc(100% - 0.5625rem - 1.125rem); background: #3b4a63; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);}
+[data-theme="dark"] .toolbar #theme-icon {left: calc(100% - 0.5625rem - 1.125rem + 0.1875rem); color: #c7d2fe;}
+[data-theme="light"] #theme-icon {-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='3.1'/%3E%3Cpath d='M10 2.2v1.4M10 16.4v1.4M2.2 10h1.4M16.4 10h1.4M4.5 4.5l1 1M14.5 14.5l1 1M15.5 4.5l-1 1M5.5 14.5l-1 1'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='3.1'/%3E%3Cpath d='M10 2.2v1.4M10 16.4v1.4M2.2 10h1.4M16.4 10h1.4M4.5 4.5l1 1M14.5 14.5l1 1M15.5 4.5l-1 1M5.5 14.5l-1 1'/%3E%3C/g%3E%3C/svg%3E");}
+[data-theme="dark"] #theme-icon {-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M15.2 12.7A6.3 6.3 0 017.3 4.8a6.3 6.3 0 107.9 7.9Z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M15.2 12.7A6.3 6.3 0 017.3 4.8a6.3 6.3 0 107.9 7.9Z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.preset-control-mark {width: 0.58rem;
+      height: 0.58rem;
+      flex: 0 0 auto;
+      border: 1px solid var(--frontend-stroke);
+      border-radius: 0.2rem;
+      background: color-mix(in srgb, var(--frontend-stroke) 28%, transparent);
+      transition: border-radius 0.15s, box-shadow 0.15s, transform 0.15s;}
+#btn-preset[data-preset-option="signal-flow"] .preset-control-mark {border-radius: 50%;
+      box-shadow: 0 0 10px color-mix(in srgb, var(--frontend-stroke) 78%, transparent);}
+#btn-preset[data-preset-option="blueprint"] .preset-control-mark {border-radius: 0.06rem;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frontend-stroke) 32%, transparent);
+      transform: rotate(45deg) scale(0.84);}
+[data-theme="dark"] .toolbar .preset-menu,
+    [data-theme="dark"] .toolbar .export-menu {border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 44px -12px rgba(0, 0, 0, 0.6);}
+.toolbar .preset-option[aria-checked="true"] {background: color-mix(in srgb, var(--frontend-stroke) 8%, transparent);}
+.toolbar .preset-option:focus-visible {outline: 1.5px solid color-mix(in srgb, var(--frontend-stroke) 55%, transparent);
+      outline-offset: -1.5px;}
+.toolbar .preset-option[aria-checked="true"] .preset-option-swatch {box-shadow: 0 0 0 2px var(--toolbar-menu-bg), 0 0 0 3.5px var(--frontend-stroke);}
+[data-theme="light"] .preset-option-swatch.classic::before {border-color: #1b87a3;
+      background: rgba(14, 116, 144, 0.08);
+      box-shadow: 0 2px 4px rgba(17, 24, 39, 0.12);}
+.preset-option-check {display: inline-block;
+      width: 0.9rem;
+      height: 0.9rem;
+      color: var(--frontend-stroke);
+      background: currentColor;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-size: contain;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      opacity: 0;}
+.motion-control-dot {width: 0.46rem;
+      height: 0.46rem;
+      flex: 0 0 auto;
+      border: 1px solid var(--frontend-stroke);
+      border-radius: 50%;
+      background: var(--frontend-stroke);
+      box-shadow: 0 0 9px color-mix(in srgb, var(--frontend-stroke) 72%, transparent);}
+.toolbar .export-menu button:focus-visible {outline: 1.5px solid color-mix(in srgb, var(--frontend-stroke) 55%, transparent);
+      outline-offset: -1.5px;}
+.toolbar .export-menu button[data-action="route-share-card"],
+    .toolbar .export-menu button[data-action="reach-share-card"] {color: var(--text);
+      background: color-mix(in srgb, var(--frontend-stroke) 7%, transparent);}
+.toolbar .export-menu button[data-action="route-share-card"]::before,
+    .toolbar .export-menu button[data-action="reach-share-card"]::before {color: var(--frontend-stroke); opacity: 1;}
+.toolbar .export-menu button[data-action="route-share-card"]:hover,
+    .toolbar .export-menu button[data-action="reach-share-card"]:hover {background: color-mix(in srgb, var(--frontend-stroke) 12%, transparent);}
+.relationship-lens-actions #btn-focus-relations {display: block; color: var(--database-stroke);}
+/* ==========================================================
+       SVG SEMANTIC CLASSES — use these instead of inline fill/stroke
+       ========================================================== */
+    .c-grid {stroke: var(--grid); fill: none;}
+.c-mask {fill: var(--mask); stroke: none;}
+.c-lane-rule {stroke: var(--lane-stroke); fill: none; opacity: 0.7;}
+.c-frontend {fill: var(--frontend-fill);   stroke: var(--frontend-stroke);}
+.c-backend {fill: var(--backend-fill);    stroke: var(--backend-stroke);}
+.c-database {fill: var(--database-fill);   stroke: var(--database-stroke);}
+.c-cloud {fill: var(--cloud-fill);      stroke: var(--cloud-stroke);}
+.c-security {fill: var(--security-fill);   stroke: var(--security-stroke);}
+.c-messagebus {fill: var(--messagebus-fill); stroke: var(--messagebus-stroke);}
+.c-external {fill: var(--external-fill);   stroke: var(--external-stroke);}
+/* Text helpers */
+    .t-primary {fill: var(--text);}
+.t-muted {fill: var(--text-muted);}
+.t-frontend {fill: var(--frontend-stroke);}
+.t-backend {fill: var(--backend-stroke);}
+.t-database {fill: var(--database-stroke);}
+.t-cloud {fill: var(--cloud-stroke);}
+.t-security {fill: var(--security-stroke);}
+.t-messagebus {fill: var(--messagebus-stroke);}
+.t-external {fill: var(--external-stroke);}
+/* Colored relationship labels share the exact color token used by their path.
+       Default labels use --edge-label so light palettes can keep a quiet stroke
+       while the text stays readable on the label mask. */
+    .t-edge-default {fill: var(--edge-label);}
+.t-edge-emphasis {fill: var(--arrow-emphasis);}
+.t-edge-dashed {fill: var(--arrow-dashed);}
+svg[data-preset="classic"] .c-grid {stroke: transparent;}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg [data-node-id] > rect:not(.c-mask) {--ambient-node-base-filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.045)) drop-shadow(0 6px 14px rgba(15, 23, 42, 0.055));
+      filter: var(--ambient-node-base-filter);}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-frontend {fill: color-mix(in srgb, var(--frontend-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--frontend-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-backend {fill: color-mix(in srgb, var(--backend-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--backend-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-database {fill: color-mix(in srgb, var(--database-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--database-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-cloud {fill: color-mix(in srgb, var(--cloud-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--cloud-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-security {fill: color-mix(in srgb, var(--security-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--security-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-messagebus {fill: color-mix(in srgb, var(--messagebus-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--messagebus-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"][data-theme="light"] .diagram-container > svg[data-node-ui] [data-node-id] > rect:not(.c-mask).c-external {fill: color-mix(in srgb, var(--external-stroke) 8.5%, var(--mask));
+      stroke: color-mix(in srgb, var(--external-stroke) 56%, var(--lane-stroke));}
+html[data-preset="classic"] .diagram-container > svg[data-node-ui] g[data-edge-from] > rect.c-mask,
+    html[data-preset="signal-flow"] .diagram-container > svg[data-node-ui] g[data-edge-from] > rect.c-mask {rx: 6px;
+      stroke: none;}
+html[data-preset="classic"][data-theme="dark"] .diagram-container > svg [data-node-id] > rect:not(.c-mask) {--ambient-node-base-filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      filter: var(--ambient-node-base-filter);}
+/* Semantic Sigils are small authored role stamps, not icons from a brand
+       pack and not viewer controls. Prefix selectors with svg so the canonical
+       export's SVG-only stylesheet collector keeps them automatically. */
+    svg .semantic-sigil {fill: none;
+      stroke: currentColor;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.76;
+      pointer-events: none;}
+svg .semantic-sigil > * {vector-effect: non-scaling-stroke;}
+svg .semantic-sigil .sigil-fill {fill: currentColor; stroke: none;}
+svg .s-frontend {color: var(--frontend-stroke);}
+svg .s-backend {color: var(--backend-stroke);}
+svg .s-database {color: var(--database-stroke);}
+svg .s-cloud {color: var(--cloud-stroke);}
+svg .s-security {color: var(--security-stroke);}
+svg .s-messagebus {color: var(--messagebus-stroke);}
+svg .s-external {color: var(--external-stroke);}
+/* Arrows */
+    .a-default {stroke: var(--arrow); fill: none;}
+.a-emphasis {stroke: var(--arrow-emphasis); fill: none;}
+.a-dashed {stroke: var(--arrow-dashed); fill: none; stroke-dasharray: 4,4;}
+/* Arrowhead markers reference these */
+    .m-default {fill: var(--arrow);}
+.m-emphasis {fill: var(--arrow-emphasis);}
+.m-security {fill: var(--arrow-security);}
+.m-dashed {fill: var(--arrow-dashed);}
+/* ==========================================================
+       CHANGE REVIEW MARKS — authored `change` / `emphasis` on elements.
+       Added = Proof Green, Modified = Cloud Amber, Removed = Boundary Rose
+       ghost. Every value is a theme/preset variable, so the eight theme ×
+       preset surfaces and the baked SVG export share one rule set.
+       ========================================================== */
+    .c-change-swatch-added {fill: var(--backend-fill);  stroke: var(--backend-stroke);}
+.c-change-swatch-modified {fill: var(--cloud-fill);    stroke: var(--cloud-stroke);}
+.c-change-swatch-removed {fill: var(--security-fill); stroke: var(--security-stroke);}
+.c-change-badge-added {fill: color-mix(in srgb, var(--backend-stroke) 18%, var(--mask));  stroke: var(--backend-stroke);}
+.c-change-badge-modified {fill: color-mix(in srgb, var(--cloud-stroke) 18%, var(--mask));    stroke: var(--cloud-stroke);}
+.c-change-badge-removed {fill: color-mix(in srgb, var(--security-stroke) 18%, var(--mask)); stroke: var(--security-stroke);}
+.c-change-swatch-unchanged {fill: var(--mask); stroke: var(--text-dim);}
+.t-change-added, .t-change-badge-added {fill: var(--backend-stroke);}
+.t-change-modified, .t-change-badge-modified {fill: var(--cloud-stroke);}
+.t-change-removed, .t-change-badge-removed {fill: var(--security-stroke);}
+.m-change-added {fill: var(--backend-stroke);}
+.m-change-modified {fill: var(--cloud-stroke);}
+.m-change-removed {fill: var(--security-stroke);}
+svg [data-change="added"] > :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) {stroke: var(--backend-stroke);
+      stroke-width: 1.75;}
+svg [data-change="modified"] > :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) {stroke: var(--cloud-stroke);
+      stroke-width: 1.75;}
+svg [data-change="removed"] > :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) {stroke: var(--security-stroke);
+      stroke-width: 1.6;
+      /* Fine round dots: removal must not read as the security dash (5,5). */
+      stroke-dasharray: 0.1,3.4;
+      stroke-linecap: round;}
+svg rect[data-change="added"][data-graph-role],
+    svg [data-change="added"] > rect.c-lane-wash,
+    svg [data-change="added"] > rect.c-lane-rule {stroke: var(--backend-stroke); stroke-width: 1.25; stroke-dasharray: none;}
+svg rect[data-change="modified"][data-graph-role],
+    svg [data-change="modified"] > rect.c-lane-wash,
+    svg [data-change="modified"] > rect.c-lane-rule {stroke: var(--cloud-stroke); stroke-width: 1.25; stroke-dasharray: none;}
+svg rect[data-change="removed"][data-graph-role],
+    svg [data-change="removed"] > rect.c-lane-wash,
+    svg [data-change="removed"] > rect.c-lane-rule {stroke: var(--security-stroke); stroke-width: 1.4; stroke-dasharray: 0.1,3.4; stroke-linecap: round;}
+svg path[data-change="added"][data-edge-from],
+    svg [data-change="added"][data-edge-from] > path {stroke: var(--backend-stroke); stroke-width: 1.75;}
+svg path[data-change="modified"][data-edge-from],
+    svg [data-change="modified"][data-edge-from] > path {stroke: var(--cloud-stroke); stroke-width: 1.75;}
+svg path[data-change="removed"][data-edge-from],
+    svg [data-change="removed"][data-edge-from] > path {stroke: var(--security-stroke); stroke-width: 1.6; stroke-dasharray: 0.1,3.4; stroke-linecap: round;}
+svg [data-emphasis] > :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask),
+    svg path[data-emphasis][data-edge-from],
+    svg [data-emphasis][data-edge-from] > path {stroke-width: 2.4;}
+svg [data-change-context="subdued"] > :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) {stroke-dasharray: none;}
+/* Change-only colour. Once a diagram carries change marks, colour means change:
+       unchanged nodes turn neutral and changed nodes take the change colour as
+       border and tint, so a type colour can never be read as "added" or
+       "modified". The node type stays readable from its icon. Card presets style
+       nodes with very specific selectors, so these review rules are important.
+       Class, ERD and tree cards recolour through their own hue variables, and
+       waterfall bars keep their service tone: their rows carry the change. */
+    svg [data-node-id][data-change-context] > :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) {fill: color-mix(in srgb, var(--text-dim) 6%, var(--mask)) !important;
+      stroke: color-mix(in srgb, var(--text-dim) 72%, var(--mask)) !important;}
+svg [data-node-id][data-change="added"] > :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) {fill: color-mix(in srgb, var(--backend-stroke) 11%, var(--mask)) !important;
+      stroke: var(--backend-stroke) !important;}
+svg [data-node-id][data-change="modified"] > :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) {fill: color-mix(in srgb, var(--cloud-stroke) 12%, var(--mask)) !important;
+      stroke: var(--cloud-stroke) !important;}
+svg [data-node-id][data-change="removed"] > :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) {fill: color-mix(in srgb, var(--security-stroke) 7%, var(--mask)) !important;
+      stroke: var(--security-stroke) !important;}
+svg path[data-change-context][data-edge-from]:is(.a-emphasis, .a-security, .a-dashed),
+    svg [data-change-context][data-edge-from] > path:is(.a-emphasis, .a-security, .a-dashed) {stroke: var(--arrow);}
+svg [data-change-context][data-edge-from] text:is(.t-edge-emphasis, .t-edge-security, .t-edge-dashed) {fill: var(--edge-label);}
+/* Frame titles and unchanged frames drop their type tint too; a changed frame
+       keeps its change-coloured outline and badge. */
+    svg g[data-composition-frame-kind]:is([data-change], [data-change-context]) > [data-graph-role="structural-frame-label-mask"] {fill: var(--mask) !important;
+      stroke: var(--lane-stroke) !important;}
+svg rect[data-graph-role="structural-frame"][data-change-context]:is(.c-security-group, .c-region) {stroke: var(--lane-stroke);}
+.c-activation-review {fill: color-mix(in srgb, var(--text-dim) 14%, var(--mask)); stroke: color-mix(in srgb, var(--text-dim) 80%, var(--mask));}
+svg [data-node-id]:hover,
+    svg [data-node-id]:focus-visible {filter: drop-shadow(0 0 7px var(--frontend-stroke));
+      outline: none;}
+svg [data-legend-count-badge] rect {fill: var(--mask);
+      stroke: var(--panel-border);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;}
+svg [data-legend-kind][role="button"]:hover [data-legend-hit] {stroke: color-mix(in srgb, var(--database-stroke) 58%, transparent);}
+svg [data-legend-kind][role="button"]:focus-visible [data-legend-hit] {stroke: var(--frontend-stroke);
+      stroke-width: 1.8;
+      filter: drop-shadow(0 0 3px var(--frontend-stroke));}
+svg [data-legend-kind][data-legend-selected] [data-legend-hit] {stroke: var(--database-stroke);
+      stroke-width: 2.2;
+      stroke-dasharray: 3 2;}
+svg [data-legend-kind][data-legend-selected] [data-legend-count-badge] rect {stroke: var(--database-stroke);
+      stroke-width: 1.8;}
+svg[data-preset="signal-flow"] [data-legend-kind][data-legend-selected] [data-legend-hit] {filter: drop-shadow(0 0 4px var(--database-stroke));}
+svg[data-legend-preview-active] [data-legend-preview-selected] {filter: drop-shadow(0 0 8px var(--database-stroke));}
+svg[data-lens-active] [data-lens-selected] {filter: drop-shadow(0 0 10px var(--database-stroke));}
+.semantic-lens-flow[data-direction="out"],
+    .semantic-lens-flow[data-direction="forward"] {stroke: var(--frontend-stroke);
+      filter: drop-shadow(0 0 3px var(--frontend-stroke));}
+.semantic-lens-flow[data-direction="in"],
+    .semantic-lens-flow[data-direction="reverse"] {stroke: var(--database-stroke);
+      filter: drop-shadow(0 0 3px var(--database-stroke));}
+.semantic-lens-flow[data-direction="within"] {stroke: var(--messagebus-stroke);
+      filter: drop-shadow(0 0 3px var(--messagebus-stroke));}
+svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="out"],
+    svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="forward"] {filter: drop-shadow(0 0 6px var(--frontend-stroke));}
+svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="in"],
+    svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="reverse"] {filter: drop-shadow(0 0 6px var(--database-stroke));}
+svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="within"] {filter: drop-shadow(0 0 6px var(--messagebus-stroke));}
+svg[data-focus-active] [data-focus-selected] {filter: drop-shadow(0 0 10px var(--frontend-stroke));}
+svg[data-reach-active="upstream"] [data-reach-origin] {filter: drop-shadow(0 0 11px var(--database-stroke));}
+svg[data-reach-active="downstream"] [data-reach-origin] {filter: drop-shadow(0 0 11px var(--backend-stroke));}
+svg[data-reach-active="upstream"] [data-edge-from][data-reach-match] {filter: drop-shadow(0 0 4px color-mix(in srgb, var(--database-stroke) 72%, transparent));}
+svg[data-reach-active="downstream"] [data-edge-from][data-reach-match] {filter: drop-shadow(0 0 4px color-mix(in srgb, var(--backend-stroke) 72%, transparent));}
+.relationship-focus-rail {fill: none;
+      stroke: color-mix(in srgb, var(--frontend-stroke) 34%, transparent);
+      stroke-width: 6;
+      stroke-dasharray: 2 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+      opacity: 0;}
+svg[data-relationship-preview-active] [data-relationship-preview-source] {filter: drop-shadow(0 0 7px var(--frontend-stroke));}
+svg[data-relationship-preview-active] [data-relationship-preview-target] {filter: drop-shadow(0 0 7px var(--database-stroke));}
+svg[data-preset="signal-flow"] .relationship-flow-pulse {stroke: var(--frontend-stroke);
+      stroke-width: 3.85;
+      filter: drop-shadow(0 0 7px var(--frontend-stroke));}
+.semantic-flow-token {color: var(--frontend-stroke);
+      opacity: 0;
+      pointer-events: none;}
+.semantic-flow-token-halo {fill: var(--mask);
+      stroke: currentColor;
+      stroke-width: 1.1;
+      vector-effect: non-scaling-stroke;
+      opacity: 0.96;}
+.relationship-flow-token-shape {fill: var(--mask);
+      stroke: currentColor;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;}
+.semantic-flow-token[data-token-kind="data"] {color: var(--database-stroke);}
+.semantic-flow-token[data-token-kind="event"] {color: var(--messagebus-stroke);}
+.semantic-flow-token[data-token-kind="security"] {color: var(--security-stroke);}
+.semantic-flow-token[data-token-kind="state"] {color: var(--cloud-stroke);}
+svg [data-node-id] > .c-mask {fill-opacity: 1;}
+svg[data-intent-trace-active] [data-intent-trace-selected] {filter: drop-shadow(0 0 10px var(--frontend-stroke));}
+/* Direction names describe each edge relative to the focused node only.
+       The cloned geometry already runs from the authored source to target, so
+       incoming and outgoing signals must share the same playback direction. */
+    .intent-trace-flow[data-direction="out"] {stroke: var(--frontend-stroke);
+      filter: drop-shadow(0 0 4px var(--frontend-stroke));}
+.intent-trace-flow[data-direction="in"] {stroke: var(--database-stroke);
+      filter: drop-shadow(0 0 4px var(--database-stroke));
+      animation-direction: normal;}
+.intent-trace-flow[data-direction="loop"] {stroke: var(--security-stroke);
+      filter: drop-shadow(0 0 4px var(--security-stroke));}
+svg[data-route-picking] [data-route-start] {filter: drop-shadow(0 0 10px var(--frontend-stroke));}
+svg[data-route-active] [data-route-start] {filter: drop-shadow(0 0 11px var(--frontend-stroke));}
+svg[data-route-active] [data-route-end] {filter: drop-shadow(0 0 11px var(--security-stroke));}
+svg[data-route-active] [data-route-step]:not([data-route-start]):not([data-route-end]) {filter: drop-shadow(0 0 7px var(--backend-stroke));}
+svg[data-route-journey] [data-node-id][data-route-journey-current] {filter: drop-shadow(0 0 10px var(--backend-stroke));}
+svg[data-route-journey] [data-edge-from][data-route-journey-current] {opacity: 1;
+      filter: drop-shadow(0 0 6px var(--backend-stroke));}
+.route-probe-flow {fill: none;
+      stroke: var(--backend-stroke);
+      stroke-width: 3.25;
+      stroke-linecap: round;
+      stroke-dasharray: 0.085 0.915;
+      stroke-dashoffset: 0;
+      vector-effect: non-scaling-stroke;
+      opacity: 0.96;
+      filter: drop-shadow(0 0 5px var(--backend-stroke));
+      animation: archify-route-probe-flow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+      animation-delay: calc(var(--route-step, 0) * 0.16s);}
+.route-journey-flow {fill: none;
+      stroke: var(--backend-stroke);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 0.1 0.9;
+      stroke-dashoffset: 0;
+      vector-effect: non-scaling-stroke;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px var(--backend-stroke));
+      animation: archify-route-journey-flow 780ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;}
+svg[data-preset="editorial"] .c-grid {stroke-dasharray: 1 4;
+      opacity: 0.48;}
+svg[data-preset="editorial"] .c-region {fill: color-mix(in srgb, var(--cloud-fill) 48%, transparent);
+      stroke-dasharray: 9 4;}
+svg[data-preset="blueprint"] .c-grid {stroke-dasharray: 1 3;
+      opacity: 0.78;}
+svg[data-preset="blueprint"] .c-region {fill: color-mix(in srgb, var(--cloud-fill) 58%, transparent);
+      stroke-dasharray: 12 4 2 4;}
+svg[data-preset="blueprint"] .c-security-group,
+    svg[data-preset="blueprint"] .c-lane {stroke-dasharray: 7 3;}
+svg[data-preset="blueprint"] [data-node-id]:hover,
+    svg[data-preset="blueprint"] [data-node-id]:focus-visible {filter: drop-shadow(0 0 3px var(--frontend-stroke));}
+svg[data-preset="blueprint"][data-focus-active] [data-focus-selected] {filter: drop-shadow(0 0 3px var(--frontend-stroke));}
+svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview],
+    svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview-source],
+    svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview-target] {filter: drop-shadow(0 0 3px var(--frontend-stroke));}
+/* Dashed boundary variants */
+    .c-security-group {fill: transparent; stroke: var(--security-stroke); stroke-dasharray: 4,4;}
+.c-region {fill: rgba(251, 191, 36, 0.05); stroke: var(--cloud-stroke); stroke-dasharray: 8,4;}
+.c-lane {fill: var(--lane-fill); stroke: var(--lane-stroke); stroke-dasharray: 6,6;}
+.ambient-flow-fill-failed {fill: var(--security-stroke); --flow-peak: 0.5;}
+18%, 36% {opacity: 0.72; filter: drop-shadow(0 0 2px var(--frontend-stroke));}
+0% {box-shadow: 0 0 0 0 color-mix(in srgb, var(--backend-stroke) 52%, transparent);}
+.semantic-passport-explanation-back:focus-visible {outline: 2px solid var(--frontend-stroke); outline-offset: 2px;}
+svg[data-node-ui] [data-node-id] > rect:not(.c-mask) {stroke-width: 1.25px;}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-frontend {fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-backend {fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-database {fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-cloud {fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-security {fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-messagebus {fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask));}
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-external {fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask));}
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region {fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none;}
+svg[data-node-ui] .c-security-group {stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke));}
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group {stroke-dasharray: 4 3;}
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane {stroke: var(--lane-stroke); stroke-dasharray: none;}
+svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] {rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: .8px;}
+svg[data-node-ui] [data-composition-frame-kind="security-group"] > [data-graph-role="structural-frame-label-mask"] {fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask));}
+svg[data-node-ui] .phase-chip {stroke: var(--lane-stroke); stroke-width: .75px;}
+svg[data-node-ui] g[data-edge-from] > rect.c-mask {rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px;}
+svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) {rx: 2px;}
+svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) {rx: 3px;}
 
-  <rect class="box" x="50" y="330" width="180" height="56" rx="10"/>
-  <text class="lbl" x="140" y="353" text-anchor="middle">workbuddy-pdf CLI</text>
-  <text class="sub" x="140" y="371" text-anchor="middle">optional, signed</text>
+:root {
+  --bg: #f6f8fa;
+  --grid: rgba(208, 215, 222, 0.55);
+  --panel: #ffffff;
+  --panel-border: #d0d7de;
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --text-dim: #818b98;
+  --mask: #f6f8fa;
+  --lane-fill: rgba(208, 215, 222, 0.28);
+  --lane-stroke: #d0d7de;
+  --arrow: #8c959f;
+  --arrow-emphasis: #1a7f37;
+  --edge-label: #59636e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --grid: rgba(48, 54, 61, 0.55);
+    --panel: #161b22;
+    --panel-border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #9198a1;
+    --text-dim: #6e7681;
+    --mask: #0d1117;
+    --lane-fill: rgba(48, 54, 61, 0.32);
+    --lane-stroke: #30363d;
+    --arrow: #6e7681;
+    --arrow-emphasis: #3fb950;
+    --edge-label: #9198a1;
+  }
+}
 
-  <rect class="box" x="250" y="330" width="180" height="56" rx="10"/>
-  <text class="lbl" x="340" y="353" text-anchor="middle">Tesseract engine</text>
-  <text class="sub" x="340" y="371" text-anchor="middle">DLL or CLI backend</text>
+]]></style><rect width="100%" height="100%" fill="var(--bg)"/>
+        <title id="archify-diagram-title">pdf-workbench v1.0: portable capability map</title>
+        <desc id="archify-diagram-description">An architecture diagram generated by Archify.</desc>
+        <!-- Definitions -->
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <style>
+          svg[data-node-ui] [data-node-id] > rect:not(.c-mask) { stroke-width: 1.25px; }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-backend { fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-database { fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-cloud { fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-security { fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-messagebus { fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask)); }
+          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-external { fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask)); }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none; }
+          svg[data-node-ui] .c-security-group { stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke)); }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4 3; }
+          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: var(--lane-stroke); stroke-dasharray: none; }
+          svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: .8px; }
+          svg[data-node-ui] [data-composition-frame-kind="security-group"] > [data-graph-role="structural-frame-label-mask"] { fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask)); }
+          svg[data-node-ui] .phase-rule { opacity: .5; stroke-dasharray: none; }
+          svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: .75px; }
+          svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px; }
+          svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 2px; }
+          svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }
+        </style>
 
-  <rect class="box" x="690" y="330" width="180" height="56" rx="10"/>
-  <text class="lbl" x="780" y="353" text-anchor="middle">PyMuPDF 2.2</text>
-  <text class="sub" x="780" y="371" text-anchor="middle">render / edit / save</text>
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
 
-  <rect class="box" x="490" y="400" width="180" height="56" rx="10"/>
-  <text class="lbl" x="580" y="423" text-anchor="middle">Optional packages</text>
-  <text class="sub" x="580" y="441" text-anchor="middle">pdfplumber / pdf2docx</text>
+        <!-- Boundaries (behind everything) -->
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Portable runtime · no machine-specific paths · source never overwritten" x="48" y="176" width="1006.4000000000001" height="578" rx="12" class="c-region" stroke-width="1"/>
 
-  <path class="edge" d="M230 358 L250 358"/>
-  <path class="edge" d="M580 270 L490 400"/>
-  <text class="sub" x="300" y="510" text-anchor="middle">Structure derived from the Archify v1.0 capability map.</text>
-</svg>
+        <!-- Connection paths (before components for correct z-order) -->
+        <g data-graph-role="automatic-crossover" style="--step:0">
+          <path data-graph-role="automatic-crossover-underlay" d="M 461.7 92 L 318 92 Q 310 92 310 100 L 310 206" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="request" data-edge-to="skill" data-edge-label="PDF task" data-edge-key="0" data-edge-id="ask" data-composition-points="461.7,92;310,92;310,206" data-composition-crossover="halo" data-composition-independent="true" d="M 461.7 92 L 318 92 Q 310 92 310 100 L 310 206" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:1">
+          <path data-graph-role="automatic-crossover-underlay" d="M 326 238.1 L 436.79999999999995 238.1" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="skill" data-edge-to="read" data-edge-label="default entry" data-edge-key="1" data-edge-id="route-read" data-composition-points="326,238.1;436.79999999999995,238.1" data-composition-crossover="halo" data-composition-independent="true" d="M 326 238.1 L 436.79999999999995 238.1" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:2">
+          <path data-graph-role="automatic-crossover-underlay" d="M 192 266 L 192 377 Q 192 385 200 385 L 436.79999999999995 385" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="skill" data-edge-to="ocr" data-edge-label="no text layer" data-edge-key="2" data-edge-id="route-ocr" data-composition-points="192,266;192,385;436.79999999999995,385" data-composition-crossover="halo" data-composition-independent="true" d="M 192 266 L 192 377 Q 192 385 200 385 L 436.79999999999995 385" class="a-dashed" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:3">
+          <path data-graph-role="automatic-crossover-underlay" d="M 174 266 L 174 540 Q 174 548 182 548 L 460.79999999999995 548" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="skill" data-edge-to="convert" data-edge-label="deliverable" data-edge-key="3" data-edge-id="route-convert" data-composition-points="174,266;174,548;460.79999999999995,548" data-composition-crossover="halo" data-composition-independent="true" d="M 174 266 L 174 540 Q 174 548 182 548 L 460.79999999999995 548" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:4">
+          <path data-graph-role="automatic-crossover-underlay" d="M 94 266 L 94 682 Q 94 690 102 690 L 436.79999999999995 690" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="skill" data-edge-to="edit" data-edge-label="change requested" data-edge-key="4" data-edge-id="route-edit" data-composition-points="94,266;94,690;436.79999999999995,690" data-composition-crossover="halo" data-composition-independent="true" d="M 94 266 L 94 682 Q 94 690 102 690 L 436.79999999999995 690" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:5">
+          <path data-graph-role="automatic-crossover-underlay" d="M 692.8 250 L 784.4 250 Q 792.4 250 792.4 258 L 792.4 370 Q 792.4 378 800.4 378 L 808.4 378" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="read" data-edge-to="cli" data-edge-label="preferred" data-edge-key="5" data-edge-id="read-cli" data-composition-points="692.8,250;792.4,250;792.4,378;808.4,378" data-composition-crossover="halo" data-composition-independent="true" d="M 692.8 250 L 784.4 250 Q 792.4 250 792.4 258 L 792.4 370 Q 792.4 378 800.4 378 L 808.4 378" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:6">
+          <path data-graph-role="automatic-crossover-underlay" d="M 676.8 266 L 676.8 351 Q 676.8 359 684.8 359 L 760.5999999999999 359 Q 768.5999999999999 359 768.5999999999999 367 L 768.5999999999999 490" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="read" data-edge-to="local" data-edge-label="fallback + render" data-edge-key="6" data-edge-id="read-local" data-composition-points="676.8,266;676.8,359;768.5999999999999,359;768.5999999999999,490" data-composition-crossover="halo" data-composition-independent="true" d="M 676.8 266 L 676.8 351 Q 676.8 359 684.8 359 L 760.5999999999999 359 Q 768.5999999999999 359 768.5999999999999 367 L 768.5999999999999 490" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:7">
+          <path data-graph-role="automatic-crossover-underlay" d="M 436.79999999999995 403 L 354.3 403 Q 346.3 403 346.3 411 L 346.3 446" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ocr" data-edge-to="tess" data-edge-label="recognise" data-edge-key="7" data-edge-id="ocr-tess" data-composition-points="436.79999999999995,403;346.3,403;346.3,446" data-composition-crossover="halo" data-composition-independent="true" d="M 436.79999999999995 403 L 354.3 403 Q 346.3 403 346.3 411 L 346.3 446" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:8">
+          <path data-graph-role="automatic-crossover-underlay" d="M 692.8 406 L 730.8 406 Q 738.8 406 738.8 414 L 738.8 490" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ocr" data-edge-to="local" data-edge-label="render pages" data-edge-key="8" data-edge-id="ocr-local" data-composition-points="692.8,406;738.8,406;738.8,490" data-composition-crossover="halo" data-composition-independent="true" d="M 692.8 406 L 730.8 406 Q 738.8 406 738.8 414 L 738.8 490" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:9">
+          <path data-graph-role="automatic-crossover-underlay" d="M 668.8 562 L 908.4 562 Q 916.4 562 916.4 554 L 916.4 422" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="convert" data-edge-to="cli" data-edge-label="Word" data-edge-key="9" data-edge-id="convert-cli" data-composition-points="668.8,562;916.4,562;916.4,422" data-composition-crossover="halo" data-composition-independent="true" d="M 668.8 562 L 908.4 562 Q 916.4 562 916.4 554 L 916.4 422" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:10">
+          <path data-graph-role="automatic-crossover-underlay" d="M 668.8 534 L 722.8 534" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="convert" data-edge-to="local" data-edge-label="Markdown" data-edge-key="10" data-edge-id="convert-local" data-composition-points="668.8,534;722.8,534" data-composition-crossover="halo" data-composition-independent="true" d="M 668.8 534 L 722.8 534" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:11">
+          <path data-graph-role="automatic-crossover-underlay" d="M 692.8 704 L 802.8 704 Q 810.8 704 810.8 696 L 810.8 550" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="edit" data-edge-to="local" data-edge-label="save new PDF" data-edge-key="11" data-edge-id="edit-local" data-composition-points="692.8,704;810.8,704;810.8,550" data-composition-crossover="halo" data-composition-independent="true" d="M 692.8 704 L 802.8 704 Q 810.8 704 810.8 696 L 810.8 550" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:12">
+          <path data-graph-role="automatic-crossover-underlay" d="M 692.8 225 L 808.4 225" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="read" data-edge-to="extras" data-edge-label="tables" data-edge-key="12" data-edge-id="read-extras" data-composition-points="692.8,225;808.4,225" data-composition-crossover="halo" data-composition-independent="true" d="M 692.8 225 L 808.4 225" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:13">
+          <path data-graph-role="automatic-crossover-underlay" d="M 564.8 518 L 564.8 433 Q 564.8 425 572.8 425 L 778.5999999999999 425 Q 786.5999999999999 425 786.5999999999999 417 L 786.5999999999999 251 Q 786.5999999999999 243 794.5999999999999 243 L 808.4 243" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="convert" data-edge-to="extras" data-edge-label="Word fallback" data-edge-key="13" data-edge-id="convert-extras" data-composition-points="564.8,518;564.8,425;786.5999999999999,425;786.5999999999999,243;808.4,243" data-composition-crossover="halo" data-composition-independent="true" d="M 564.8 518 L 564.8 433 Q 564.8 425 572.8 425 L 778.5999999999999 425 Q 786.5999999999999 425 786.5999999999999 417 L 786.5999999999999 251 Q 786.5999999999999 243 794.5999999999999 243 L 808.4 243" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- Components -->
+        <g id="node-request" data-node-id="request" data-node-label="Agent request" tabindex="0" role="button" aria-label="Focus Agent request, read / OCR / convert / edit, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="read / OCR / convert / edit" data-node-context="Architecture component">
+          <title>Agent request · read / OCR / convert / edit · Architecture component</title>
+          <rect x="461.7" y="48" width="179" height="60" rx="8" class="c-mask"/>
+          <rect x="461.7" y="48" width="179" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(467.7 54) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="551.2" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Agent request</text>
+        <text data-detail="context" x="551.2" y="92" class="t-muted" font-size="10.5" text-anchor="middle">read / OCR / convert / edit</text>
+        </g>
+
+        <g id="node-skill" data-node-id="skill" data-node-label="pdf-workbench" tabindex="0" role="button" aria-label="Focus pdf-workbench, thin dispatcher · one chain per intent, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="thin dispatcher · one chain per intent" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>pdf-workbench · thin dispatcher · one chain per intent · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="78" y="206" width="248" height="60" rx="8" class="c-mask"/>
+          <rect x="78" y="206" width="248" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(84 212) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="202" y="234" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">pdf-workbench</text>
+        <text data-detail="context" x="202" y="250" class="t-muted" font-size="10.5" text-anchor="middle">thin dispatcher · one chain per intent</text>
+        </g>
+
+        <g id="node-read" data-node-id="read" data-node-label="Read chain" tabindex="0" role="button" aria-label="Focus Read chain, text / table / structure / page images, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="text / table / structure / page images" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>Read chain · text / table / structure / page images · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="436.79999999999995" y="206" width="256" height="60" rx="8" class="c-mask"/>
+          <rect x="436.79999999999995" y="206" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(442.79999999999995 212) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="564.8" y="234" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Read chain</text>
+        <text data-detail="context" x="564.8" y="250" class="t-muted" font-size="10.5" text-anchor="middle">text / table / structure / page images</text>
+        </g>
+
+        <g id="node-ocr" data-node-id="ocr" data-node-label="OCR chain" tabindex="0" role="button" aria-label="Focus OCR chain, fallback when no text layer, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="fallback when no text layer" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>OCR chain · fallback when no text layer · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="436.79999999999995" y="362" width="256" height="60" rx="8" class="c-mask"/>
+          <rect x="436.79999999999995" y="362" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(442.79999999999995 368) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="564.8" y="390" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">OCR chain</text>
+        <text data-detail="context" x="564.8" y="406" class="t-muted" font-size="10.5" text-anchor="middle">fallback when no text layer</text>
+        </g>
+
+        <g id="node-convert" data-node-id="convert" data-node-label="Convert chain" tabindex="0" role="button" aria-label="Focus Convert chain, Markdown / Word, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Markdown / Word" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>Convert chain · Markdown / Word · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="460.79999999999995" y="518" width="208" height="60" rx="8" class="c-mask"/>
+          <rect x="460.79999999999995" y="518" width="208" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(466.79999999999995 524) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="564.8" y="546" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Convert chain</text>
+        <text data-detail="context" x="564.8" y="562" class="t-muted" font-size="10.5" text-anchor="middle">Markdown / Word</text>
+        </g>
+
+        <g id="node-edit" data-node-id="edit" data-node-label="Edit chain" tabindex="0" role="button" aria-label="Focus Edit chain, insert / redact / rotate / merge, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="insert / redact / rotate / merge" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>Edit chain · insert / redact / rotate / merge · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="436.79999999999995" y="674" width="256" height="60" rx="8" class="c-mask"/>
+          <rect x="436.79999999999995" y="674" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(442.79999999999995 680) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="564.8" y="702" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Edit chain</text>
+        <text data-detail="context" x="564.8" y="718" class="t-muted" font-size="10.5" text-anchor="middle">insert / redact / rotate / merge</text>
+        </g>
+
+        <g id="node-cli" data-node-id="cli" data-node-label="workbuddy-pdf CLI" tabindex="0" role="button" aria-label="Focus workbuddy-pdf CLI, optional · signed · native reader, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="security" data-node-sublabel="optional · signed · native reader" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>workbuddy-pdf CLI · optional · signed · native reader · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="808.4" y="362" width="216" height="60" rx="8" class="c-mask"/>
+          <rect x="808.4" y="362" width="216" height="60" rx="8" class="c-security" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(814.4 368) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="916.4" y="390" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">workbuddy-pdf CLI</text>
+        <text data-detail="context" x="916.4" y="406" class="t-muted" font-size="10.5" text-anchor="middle">optional · signed · native reader</text>
+        </g>
+
+        <g id="node-local" data-node-id="local" data-node-label="PyMuPDF stack" tabindex="0" role="button" aria-label="Focus PyMuPDF stack, pymupdf 2.2 + pymupdf4llm, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="backend" data-node-sublabel="pymupdf 2.2 + pymupdf4llm" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>PyMuPDF stack · pymupdf 2.2 + pymupdf4llm · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="722.8" y="490" width="176" height="60" rx="8" class="c-mask"/>
+          <rect x="722.8" y="490" width="176" height="60" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(728.8 496) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="810.8" y="518" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">PyMuPDF stack</text>
+        <text data-detail="context" x="810.8" y="534" class="t-muted" font-size="10.5" text-anchor="middle">pymupdf 2.2 + pymupdf4llm</text>
+        </g>
+
+        <g id="node-tess" data-node-id="tess" data-node-label="Tesseract engine" tabindex="0" role="button" aria-label="Focus Tesseract engine, DLL in-process or CLI subprocess, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="external" data-node-sublabel="DLL in-process or CLI subprocess" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>Tesseract engine · DLL in-process or CLI subprocess · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="241.3" y="446" width="210" height="60" rx="8" class="c-mask"/>
+          <rect x="241.3" y="446" width="210" height="60" rx="8" class="c-external" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(247.3 452) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="346.3" y="474" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Tesseract engine</text>
+        <text data-detail="context" x="346.3" y="490" class="t-muted" font-size="10.5" text-anchor="middle">DLL in-process or CLI subprocess</text>
+        </g>
+
+        <g id="node-extras" data-node-id="extras" data-node-label="Optional packages" tabindex="0" role="button" aria-label="Focus Optional packages, pdfplumber / pdf2docx / Pillow, Portable runtime · no machine-specific paths · source never overwritten" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="pdfplumber / pdf2docx / Pillow" data-node-context="Portable runtime · no machine-specific paths · source never overwritten">
+          <title>Optional packages · pdfplumber / pdf2docx / Pillow · Portable runtime · no machine-specific paths · source never overwritten</title>
+          <rect x="808.4" y="206" width="216" height="60" rx="8" class="c-mask"/>
+          <rect x="808.4" y="206" width="216" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(814.4 212) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="916.4" y="234" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Optional packages</text>
+        <text data-detail="context" x="916.4" y="250" class="t-muted" font-size="10.5" text-anchor="middle">pdfplumber / pdf2docx / Pillow</text>
+        </g>
+
+        <!-- Connection labels -->
+        <g data-detail="context" data-edge-from="request" data-edge-to="skill" data-edge-label="PDF task" data-edge-key="0" data-edge-id="ask">
+          <rect x="304.65000000000003" y="77" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="328.85" y="87" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PDF task</text>
+        </g>
+        <g data-detail="context" data-edge-from="skill" data-edge-to="read" data-edge-label="default entry" data-edge-key="1" data-edge-id="route-read">
+          <rect x="345.2" y="218.1" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="381.4" y="228.1" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="68.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">default entry</text>
+        </g>
+        <g data-detail="context" data-edge-from="skill" data-edge-to="ocr" data-edge-label="no text layer" data-edge-key="2" data-edge-id="route-ocr">
+          <rect x="278.2" y="365" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="314.4" y="375" class="t-edge-dashed" font-size="10" font-weight="500" textLength="68.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">no text layer</text>
+        </g>
+        <g data-detail="context" data-edge-from="skill" data-edge-to="convert" data-edge-label="deliverable" data-edge-key="3" data-edge-id="route-convert">
+          <rect x="286" y="528" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="317.4" y="538" class="t-edge-default" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">deliverable</text>
+        </g>
+        <g data-detail="context" data-edge-from="skill" data-edge-to="edit" data-edge-label="change requested" data-edge-key="4" data-edge-id="route-edit">
+          <rect x="221.99999999999997" y="670" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="265.4" y="680" class="t-edge-default" font-size="10" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">change requested</text>
+        </g>
+        <g data-detail="context" data-edge-from="read" data-edge-to="cli" data-edge-label="preferred" data-edge-key="5" data-edge-id="read-cli">
+          <rect x="794.5162790697647" y="270.0232558139537" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="821.1162790697647" y="280.0232558139537" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">preferred</text>
+        </g>
+        <g data-detail="context" data-edge-from="read" data-edge-to="local" data-edge-label="fallback + render" data-edge-key="6" data-edge-id="read-local">
+          <rect x="579.2" y="305.5" width="91.6" height="14" rx="3" class="c-mask"/>
+          <text x="625" y="315.5" class="t-edge-default" font-size="10" font-weight="500" textLength="87.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fallback + render</text>
+        </g>
+        <g data-detail="context" data-edge-from="ocr" data-edge-to="tess" data-edge-label="recognise" data-edge-key="7" data-edge-id="ocr-tess">
+          <rect x="364.94999999999993" y="413" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="391.54999999999995" y="423" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">recognise</text>
+        </g>
+        <g data-detail="context" data-edge-from="ocr" data-edge-to="local" data-edge-label="render pages" data-edge-key="8" data-edge-id="ocr-local">
+          <rect x="665.2" y="441" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="699" y="451" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">render pages</text>
+        </g>
+        <g data-detail="context" data-edge-from="convert" data-edge-to="cli" data-edge-label="Word" data-edge-key="9" data-edge-id="convert-cli">
+          <rect x="847.5999999999999" y="563" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="862.5999999999999" y="573" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">Word</text>
+        </g>
+        <g data-detail="context" data-edge-from="convert" data-edge-to="local" data-edge-label="Markdown" data-edge-key="10" data-edge-id="convert-local">
+          <rect x="671.5999999999999" y="514" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="695.8" y="524" class="t-edge-default" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Markdown</text>
+        </g>
+        <g data-detail="context" data-edge-from="edit" data-edge-to="local" data-edge-label="save new PDF" data-edge-key="11" data-edge-id="edit-local">
+          <rect x="777" y="705" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="810.8" y="715" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">save new PDF</text>
+        </g>
+        <g data-detail="context" data-edge-from="read" data-edge-to="extras" data-edge-label="tables" data-edge-key="12" data-edge-id="read-extras">
+          <rect x="731.1999999999999" y="205" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="750.5999999999999" y="215" class="t-edge-default" font-size="10" font-weight="500" textLength="34.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">tables</text>
+        </g>
+        <g data-detail="context" data-edge-from="convert" data-edge-to="extras" data-edge-label="Word fallback" data-edge-key="13" data-edge-id="convert-extras">
+          <rect x="486.3999999999999" y="464.5" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="522.5999999999999" y="474.5" class="t-edge-default" font-size="10" font-weight="500" textLength="68.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Word fallback</text>
+        </g>
+
+        <!-- Boundary labels (foreground masks keep routes out of titles) -->
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Portable runtime · no machine-specific paths · source never overwritten">
+          <rect data-graph-role="structural-frame-label-mask" x="318" y="186" width="393.4" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="322" y="199" class="t-cloud" font-size="9" font-weight="600">Portable runtime · no machine-specific paths · source never overwritten</text>
+        </g>
+
+        <!-- Legend -->
+        <g data-legend="" data-legend-bridge="">
+          <text x="40" y="786" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="40" data-legend-baseline="806" data-legend-width="87">
+            <rect x="40" y="797" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="62" y="806" class="t-muted" font-size="10" font-weight="500">Backend</text>
+          </g>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="149" data-legend-baseline="806" data-legend-width="74">
+            <rect x="149" y="797" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="171" y="806" class="t-muted" font-size="10" font-weight="500">Cloud</text>
+          </g>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="245" data-legend-baseline="806" data-legend-width="93">
+            <rect x="245" y="797" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="267" y="806" class="t-muted" font-size="10" font-weight="500">Security</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External" data-legend-x="360" data-legend-baseline="806" data-legend-width="93">
+            <rect x="360" y="797" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="382" y="806" class="t-muted" font-size="10" font-weight="500">External</text>
+          </g>
+        </g>
+      </svg>
