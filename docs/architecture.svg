@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="t d">
+  <title id="t">pdf-workbench v1.0 capability map</title>
+  <desc id="d">A thin dispatcher selects one of four capability chains, each backed by optional local components.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .lbl { font: 13px system-ui, sans-serif; fill: currentColor; }
+      .sub { font: 11px system-ui, sans-serif; fill: currentColor; opacity: .72; }
+      .box { fill: none; stroke: currentColor; stroke-width: 1; opacity: .85; }
+      .edge { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .6; marker-end: url(#a); }
+      .zone { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 5 4; opacity: .35; }
+    </style>
+  </defs>
+
+  <rect class="zone" x="20" y="120" width="880" height="410" rx="16"/>
+  <text class="sub" x="36" y="145">portable runtime · no hard-coded paths · source never overwritten</text>
+
+  <rect class="box" x="370" y="24" width="180" height="48" rx="10"/>
+  <text class="lbl" x="460" y="45" text-anchor="middle">Agent request</text>
+  <text class="sub" x="460" y="61" text-anchor="middle">read / OCR / convert / edit</text>
+  <path class="edge" d="M460 72 L460 108"/>
+
+  <rect class="box" x="350" y="108" width="220" height="56" rx="10"/>
+  <text class="lbl" x="460" y="131" text-anchor="middle">pdf-workbench dispatcher</text>
+  <text class="sub" x="460" y="149" text-anchor="middle">one chain per intent</text>
+
+  <path class="edge" d="M370 164 L140 214"/>
+  <path class="edge" d="M420 164 L340 214"/>
+  <path class="edge" d="M500 164 L580 214"/>
+  <path class="edge" d="M550 164 L780 214"/>
+
+  <rect class="box" x="50" y="214" width="180" height="56" rx="10"/>
+  <text class="lbl" x="140" y="237" text-anchor="middle">Read chain</text>
+  <text class="sub" x="140" y="255" text-anchor="middle">text / table / images</text>
+
+  <rect class="box" x="250" y="214" width="180" height="56" rx="10"/>
+  <text class="lbl" x="340" y="237" text-anchor="middle">OCR chain</text>
+  <text class="sub" x="340" y="255" text-anchor="middle">fallback: no text layer</text>
+
+  <rect class="box" x="490" y="214" width="180" height="56" rx="10"/>
+  <text class="lbl" x="580" y="237" text-anchor="middle">Convert chain</text>
+  <text class="sub" x="580" y="255" text-anchor="middle">Markdown / Word</text>
+
+  <rect class="box" x="690" y="214" width="180" height="56" rx="10"/>
+  <text class="lbl" x="780" y="237" text-anchor="middle">Edit chain</text>
+  <text class="sub" x="780" y="255" text-anchor="middle">insert / redact / merge</text>
+
+  <path class="edge" d="M140 270 L140 330"/>
+  <path class="edge" d="M340 270 L340 330"/>
+  <path class="edge" d="M580 270 L580 400"/>
+  <path class="edge" d="M780 270 L780 330"/>
+
+  <rect class="box" x="50" y="330" width="180" height="56" rx="10"/>
+  <text class="lbl" x="140" y="353" text-anchor="middle">workbuddy-pdf CLI</text>
+  <text class="sub" x="140" y="371" text-anchor="middle">optional, signed</text>
+
+  <rect class="box" x="250" y="330" width="180" height="56" rx="10"/>
+  <text class="lbl" x="340" y="353" text-anchor="middle">Tesseract engine</text>
+  <text class="sub" x="340" y="371" text-anchor="middle">DLL or CLI backend</text>
+
+  <rect class="box" x="690" y="330" width="180" height="56" rx="10"/>
+  <text class="lbl" x="780" y="353" text-anchor="middle">PyMuPDF 2.2</text>
+  <text class="sub" x="780" y="371" text-anchor="middle">render / edit / save</text>
+
+  <rect class="box" x="490" y="400" width="180" height="56" rx="10"/>
+  <text class="lbl" x="580" y="423" text-anchor="middle">Optional packages</text>
+  <text class="sub" x="580" y="441" text-anchor="middle">pdfplumber / pdf2docx</text>
+
+  <path class="edge" d="M230 358 L250 358"/>
+  <path class="edge" d="M580 270 L490 400"/>
+  <text class="sub" x="300" y="510" text-anchor="middle">Structure derived from the Archify v1.0 capability map.</text>
+</svg>
