@@ -3,26 +3,33 @@
   <desc id="d">A thin dispatcher selects one of four capability chains, each backed by optional local components.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <style>
-      .lbl { font: 13px system-ui, sans-serif; fill: currentColor; }
-      .sub { font: 11px system-ui, sans-serif; fill: currentColor; opacity: .72; }
-      .box { fill: none; stroke: currentColor; stroke-width: 1; opacity: .85; }
-      .edge { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .6; marker-end: url(#a); }
-      .zone { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 5 4; opacity: .35; }
+      .lbl { font: 13px system-ui, sans-serif; fill: #0f172a; }
+      .sub { font: 11px system-ui, sans-serif; fill: #475569; }
+      .box { fill: #f8fafc; stroke: #475569; stroke-width: 1; }
+      .edge { fill: none; stroke: #64748b; stroke-width: 1.4; marker-end: url(#a); }
+      .zone { fill: none; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 4; }
+      .read { fill: #e0f2fe; stroke: #0284c7; }
+      .ocr { fill: #fef3c7; stroke: #d97706; }
+      .convert { fill: #dcfce7; stroke: #16a34a; }
+      .edit { fill: #fee2e2; stroke: #dc2626; }
+      .header { fill: #eef2ff; stroke: #4f46e5; }
     </style>
   </defs>
+
+  <rect x="0" y="0" width="920" height="560" fill="#ffffff"/>
 
   <rect class="zone" x="20" y="120" width="880" height="410" rx="16"/>
   <text class="sub" x="36" y="145">portable runtime · no hard-coded paths · source never overwritten</text>
 
-  <rect class="box" x="370" y="24" width="180" height="48" rx="10"/>
+  <rect class="box header" x="370" y="24" width="180" height="48" rx="10"/>
   <text class="lbl" x="460" y="45" text-anchor="middle">Agent request</text>
   <text class="sub" x="460" y="61" text-anchor="middle">read / OCR / convert / edit</text>
   <path class="edge" d="M460 72 L460 108"/>
 
-  <rect class="box" x="350" y="108" width="220" height="56" rx="10"/>
+  <rect class="box header" x="350" y="108" width="220" height="56" rx="10"/>
   <text class="lbl" x="460" y="131" text-anchor="middle">pdf-workbench dispatcher</text>
   <text class="sub" x="460" y="149" text-anchor="middle">one chain per intent</text>
 
@@ -31,19 +38,19 @@
   <path class="edge" d="M500 164 L580 214"/>
   <path class="edge" d="M550 164 L780 214"/>
 
-  <rect class="box" x="50" y="214" width="180" height="56" rx="10"/>
+  <rect class="box read" x="50" y="214" width="180" height="56" rx="10"/>
   <text class="lbl" x="140" y="237" text-anchor="middle">Read chain</text>
   <text class="sub" x="140" y="255" text-anchor="middle">text / table / images</text>
 
-  <rect class="box" x="250" y="214" width="180" height="56" rx="10"/>
+  <rect class="box ocr" x="250" y="214" width="180" height="56" rx="10"/>
   <text class="lbl" x="340" y="237" text-anchor="middle">OCR chain</text>
   <text class="sub" x="340" y="255" text-anchor="middle">fallback: no text layer</text>
 
-  <rect class="box" x="490" y="214" width="180" height="56" rx="10"/>
+  <rect class="box convert" x="490" y="214" width="180" height="56" rx="10"/>
   <text class="lbl" x="580" y="237" text-anchor="middle">Convert chain</text>
   <text class="sub" x="580" y="255" text-anchor="middle">Markdown / Word</text>
 
-  <rect class="box" x="690" y="214" width="180" height="56" rx="10"/>
+  <rect class="box edit" x="690" y="214" width="180" height="56" rx="10"/>
   <text class="lbl" x="780" y="237" text-anchor="middle">Edit chain</text>
   <text class="sub" x="780" y="255" text-anchor="middle">insert / redact / merge</text>
 
