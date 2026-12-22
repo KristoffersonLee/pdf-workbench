@@ -1,6 +1,16 @@
 # Install prompt
 
-Copy the entire block below and paste it into your agent. It installs the skill into your own environment without assuming any machine-specific paths.
+## One line
+
+Copy this single line and paste it into your agent:
+
+```text
+Install the pdf-workbench skill from https://github.com/KristoffersonLee/pdf-workbench into my agent environment. Detect my runtime and install the skill in the right skills directory, check prerequisites without installing anything, verify with --help, and report the exact commands. Do not install packages or overwrite existing skills without my approval.
+```
+
+## Full version
+
+Copy the entire block below if you want the agent to follow explicit steps.
 
 ```text
 Install the pdf-workbench skill from https://github.com/KristoffersonLee/pdf-workbench into my agent environment.

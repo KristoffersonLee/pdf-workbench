@@ -63,7 +63,13 @@ Verify with:
 python ~/.workbuddy/skills/pdf-workbench/scripts/pdf_tool.py --help
 ```
 
-**Agent-assisted install:** copy the prompt in [INSTALL_PROMPT.md](INSTALL_PROMPT.md) and paste it into your agent. It detects the runtime, checks prerequisites without installing anything, verifies the install, and reports the exact commands.
+**Agent-assisted install** — one line, copy and paste into your agent:
+
+```text
+Install the pdf-workbench skill from https://github.com/KristoffersonLee/pdf-workbench into my agent environment. Detect my runtime and install the skill in the right skills directory, check prerequisites without installing anything, verify with --help, and report the exact commands. Do not install packages or overwrite existing skills without my approval.
+```
+
+The full step-by-step version is in [INSTALL_PROMPT.md](INSTALL_PROMPT.md).
 
 ## Configuration
 

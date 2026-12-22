@@ -29,7 +29,7 @@ cp -r pdf-workbench/pdf-workbench ~/.workbuddy/skills/       # WorkBuddy
 cp -r pdf-workbench/pdf-workbench ~/.claude/skills/          # Claude Code
 ```
 
-For agent-assisted setup, copy the prompt in `INSTALL_PROMPT.md` into your agent. It detects the runtime, checks prerequisites without installing, verifies the install, and reports the command set.
+For agent-assisted setup, copy the one-line prompt from the README or `INSTALL_PROMPT.md` into your agent. It detects the runtime, checks prerequisites without installing, verifies the install, and reports the command set.
 
 ## Configuration
 
