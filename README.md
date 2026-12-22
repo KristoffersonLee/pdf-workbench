@@ -6,7 +6,7 @@ A portable, dependency-light PDF skill for AI agents. It reads and verifies PDFs
 
 ![Architecture](docs/architecture.svg)
 
-The diagram was authored with Archify from the v1.0 capability map. It shows the thin dispatcher, four capability chains, and the optional backends.
+The diagram was authored with Archify from the v1.0 capability map. It shows the thin dispatcher, four capability chains, and the optional backends. The SVG follows GitHub light and dark themes.
 
 ## What it does
 
@@ -62,6 +62,8 @@ Verify with:
 ```bash
 python ~/.workbuddy/skills/pdf-workbench/scripts/pdf_tool.py --help
 ```
+
+**Agent-assisted install:** copy the prompt in [INSTALL_PROMPT.md](INSTALL_PROMPT.md) and paste it into your agent. It detects the runtime, checks prerequisites without installing anything, verifies the install, and reports the exact commands.
 
 ## Configuration
 

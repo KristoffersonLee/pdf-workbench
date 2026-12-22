@@ -29,6 +29,8 @@ cp -r pdf-workbench/pdf-workbench ~/.workbuddy/skills/       # WorkBuddy
 cp -r pdf-workbench/pdf-workbench ~/.claude/skills/          # Claude Code
 ```
 
+For agent-assisted setup, copy the prompt in `INSTALL_PROMPT.md` into your agent. It detects the runtime, checks prerequisites without installing, verifies the install, and reports the command set.
+
 ## Configuration
 
 All variables are optional: `WORKBUDDY_PDF`, `TESSERACT_CMD`, `TESSERACT_DLL`, `TESSDATA_PREFIX`, `OCR_LANG` (default `eng`, use `chi_sim+eng` for Chinese), `PDF2DOCX_OCR_LANG`, and `PDF_WORKBENCH_NO_CLI=1` to force pure-PyMuPDF fallbacks.
