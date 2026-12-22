@@ -13,7 +13,7 @@ First portable release. A thin, dependency-light PDF skill for AI agents: read a
 
 ## Supported environments
 
-WorkBuddy, Claude Code, Codex, and other SKILL.md-compatible agents on Windows, macOS, and Linux with Python 3.10+.
+WorkBuddy, Claude Code, Codex, and other SKILL.md-compatible agents on Windows, macOS, and Linux with Python 3.10+. Technical compatibility does not change the license grant; see License below.
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ OCR returns plain text only: it does not restore tables, columns, or reading ord
 
 ## License
 
-MIT for the skill code. Runtime dependencies keep their own licenses: PyMuPDF is AGPL-3.0, Tesseract is Apache-2.0, pdfplumber and pdf2docx are MIT. No third-party library is bundled in this repository.
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), SPDX `LicenseRef-MITNC-1.0`: MIT-style permissions for everyone except Anthropic, PBC and the excluded parties defined in the license. This is a source-available license, not OSI open source; GitHub displays it as "Other". Derivatives must keep the exclusion. Runtime dependencies keep their own licenses: PyMuPDF is AGPL-3.0, Tesseract is Apache-2.0, pdfplumber and pdf2docx are MIT. No third-party library is bundled in this repository.
 
 ## Verification
 

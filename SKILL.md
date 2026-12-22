@@ -2,7 +2,7 @@
 name: pdf-workbench
 description: A portable PDF toolkit for AI agents: read and verify PDFs, extract tables, recognize scanned text, convert to Markdown or Word, and edit PDFs. This skill should be used when the user asks to read or check a PDF, extract table data, OCR a scan, convert a PDF to Markdown or Word, or add watermarks, page numbers, merges, or redactions. Pick one capability chain per task; add no dependencies unless the user agrees; never overwrite the source file.
 version: 1.0.0
-license: MIT
+license: LicenseRef-MITNC-1.0
 agent_created: true
 allowed-tools: Bash, Read, Write, Glob
 ---

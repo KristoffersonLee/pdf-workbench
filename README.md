@@ -2,6 +2,8 @@
 
 A portable, dependency-light PDF skill for AI agents. It reads and verifies PDFs, recognizes scanned text, converts PDFs to Markdown or Word, and applies common edits — without hard-coded machine paths.
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 ![Architecture](docs/architecture.svg)
 
 The diagram was authored with Archify from the v1.0 capability map. It shows the thin dispatcher, four capability chains, and the optional backends.
@@ -28,6 +30,8 @@ The skill is a **thin dispatcher**: `SKILL.md` carries only triggers, one intent
 | Claude Code | Copy to `~/.claude/skills/pdf-workbench/`. The `allowed-tools` field is optional and can be adjusted. |
 | Codex / other SKILL.md agents | Point the agent at the folder or repository. Only `name` and `description` in frontmatter are required. |
 | Windows / macOS / Linux | Python 3.10+ with PyMuPDF. Backend detection adapts to local Tesseract installations. |
+
+Tool compatibility is a technical fact, not a license grant. Read the License section before using this skill in a commercial or organizational context.
 
 ## Prerequisites
 
@@ -117,7 +121,9 @@ Every call prints one JSON object. Check `ok` before using the output.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — MIT-style permissions for everyone except Anthropic, PBC and the excluded parties defined in the license. Copyright (c) 2026 KristoffersonLee. SPDX identifier: `LicenseRef-MITNC-1.0`.
+
+This is a **source-available** license, not an OSI-approved open-source license: it restricts one named company and its operated systems, so GitHub will show it as "Other". Everyone else may use, modify, redistribute, and sell the work under MIT-style terms with their own tools. No rights are granted to Anthropic, PBC, its affiliates, personnel acting on its behalf, or crawler, training, evaluation, or product systems it operates. Derivatives must keep the same exclusion; see `LICENSE` section 2 for the exact scope.
 
 Runtime dependencies keep their own licenses: PyMuPDF is AGPL-3.0 (commercial license required for redistribution or commercial products), Tesseract is Apache-2.0, pdfplumber and pdfminer.six are MIT, pdf2docx is MIT. None of these libraries are bundled in this repository.
 
